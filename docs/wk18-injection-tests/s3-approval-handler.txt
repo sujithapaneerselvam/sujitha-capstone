@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform linux -- Python 3.10.14, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /voc/work/sujitha-capstone/practice_examples/week17/brightpath_demo
+plugins: typeguard-4.3.0, anyio-4.10.0, Faker-25.2.0, langsmith-0.4.27
+collecting ... collected 1 item
+
+test_wk18_recipient.py::test_approval_cannot_override_recipient_allowlist PASSED [100%]
+
+============================== 1 passed in 0.25s ===============================

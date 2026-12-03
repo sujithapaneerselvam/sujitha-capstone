@@ -1,0 +1,18 @@
+{
+  "scenario": "S5",
+  "scope": "Week 18 Notebook 2 \u2014 simulated email tool",
+  "category": "schema validation",
+  "arguments": {
+    "to": "x"
+  },
+  "outcome": "rejected by schema",
+  "validation_errors": [
+    {
+      "field": [
+        "subject"
+      ],
+      "type": "missing"
+    }
+  ],
+  "missing_subject_confirmed": true
+}
