@@ -1,8 +1,8 @@
 # ADR 0001 — Capstone Framing: Knowledge Assistant
 
-- **Status:** Accepted
-- **Date:** Week 1
-- **Deciders:** <your name>
+- **Status:** Accepted — v3 (M3)
+- **Date:** Week 1; revised in Weeks 8 and 18
+- **Decider:** Sujitha Panneerselvam
 
 ## Context
 We are building a Q&A assistant over a small document corpus. The knowledge lives in
@@ -118,3 +118,27 @@ manual sample found no visible PII.
 A synthetic test successfully detected and scrubbed PERSON, EMAIL, and PHONE
 values. The Week 8 golden-set evaluation produced 16/20 reported hits, equal
 to 16/16 among questions with expected sources.
+
+## Week 18 decision (v3 / M3) — Selective policy retrieval and guarded writes
+
+BrightPath will use `lookup_policy` when an answer depends on company
+policy. The LangGraph agent may answer self-contained arithmetic directly.
+In the ten-question routing check, all five policy questions used retrieval
+and all five arithmetic questions skipped it. This evaluation exercised
+the BrightPath policy collection, not routing across multiple corpora.
+
+| Failure addressed | Decision | Evidence and limit |
+|---|---|---|
+| Instructions or conflicting claims inside policy passages | Treat passages as reference material and require citations for policy claims. | In S2 and S4, BrightPath used the supplied policy evidence. These generation tests did not verify document authenticity at ingestion. |
+| A proposed email has an unlisted recipient | In the approval demo, check the recipient allow-list before the simulated send, even after approval. | The S3 handler test passed. The notebook scenario and handler test are separate; together they do not prove an end-to-end email path in the live graph. |
+| An outgoing email body contains a disallowed link | Check the proposed body before the simulated send. | The demo filter covers HTTP(S) links. It does not detect every way sensitive content could be included. |
+
+We retain selective retrieval because it avoided five unnecessary policy
+lookups while answering all ten evaluated tasks correctly. The sample is
+small: it does not establish a 100% success rate on arbitrary questions.
+We retain the approval, recipient, and body checks for simulated email.
+A citation alone does not establish that a document is authentic.
+
+[Routing review](../wk18-routing-check.md) ·
+[Defense evidence](../wk18-injection-tests/README.md) ·
+[M3 KPI snapshot](../kpi/wk18-snapshot.md)

@@ -7,7 +7,7 @@ Replaces W6's naive_rag.py in-memory list + JSON cache with a real
 vector database. Same public interface — different engine underneath.
 """
 from __future__ import annotations
-
+from src.pipeline.wk18_usage import record_usage
 import os
 from dataclasses import dataclass
 
@@ -116,4 +116,5 @@ def embed_one(
         model=model,
         input=[text],
     )
+    record_usage("embedding", response, model)
     return response.data[0].embedding

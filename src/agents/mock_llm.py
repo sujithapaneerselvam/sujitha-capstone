@@ -21,7 +21,7 @@ import json
 import re
 from dataclasses import dataclass
 from typing import Callable
-
+from src.pipeline.wk18_usage import record_usage
 # Tool is defined in the cell above
 
 
@@ -99,6 +99,7 @@ class OpenAILLM:
         resp = self.client.chat.completions.create(
             model=self.model, messages=messages,
             tools=[t.openai_schema() for t in tools], tool_choice="auto")
+        record_usage("router", resp, self.model)
         msg = resp.choices[0].message
         if msg.tool_calls:
             call = msg.tool_calls[0]

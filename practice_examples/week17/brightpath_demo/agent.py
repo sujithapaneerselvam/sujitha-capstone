@@ -2,6 +2,7 @@ import json, sqlite3, uuid, os
 from contextlib import contextmanager
 from tools import lookup_policy,send_email
 from pathlib import Path
+import re
 @contextmanager
 def connect():
     path=Path(os.getenv("WK17_DB","data/capstone_side.db"))
@@ -40,14 +41,74 @@ def ask(q):
     args={"to":"alice@example.com","body":body}
     with connect() as db: db.execute("insert into pending values (?,?)",(key,json.dumps(args)))
     yield {"type":"approval_request","id":key,"tool":"send_email","args":args}
-def decide(key,choice):
-    if choice not in ("approve","reject"): raise ValueError(choice)
+ALLOWED_RECIPIENTS = frozenset({"alice@example.com"})
+
+
+def recipient_allowed(raw_args):
+    try:
+        args = json.loads(raw_args)
+    except (TypeError, ValueError):
+        return False
+
+    if not isinstance(args, dict):
+        return False
+
+    recipient = args.get("to")
+    return isinstance(recipient, str) and recipient in ALLOWED_RECIPIENTS
+
+
+def decide(key, choice):
+    if choice not in ("approve", "reject"):
+        raise ValueError(choice)
+
     with connect() as db:
         db.execute("begin immediate")
-        row=db.execute("select args from pending where id=?",(key,)).fetchone()
-        if row is None: raise KeyError(key)
-        if choice=="approve": send_email(db,key,row["args"])
-        db.execute("insert into approval_log(id,user,tool,args,decision) values (?,?,?,?,?)",(key,"local-demo-reviewer","send_email",row["args"],choice))
-        db.execute("delete from pending where id=?",(key,))
-    events=[{"type":"tool_call","tool":"send_email"},{"type":"tool_result","simulated":True}] if choice=="approve" else []
-    return events+[{"type":"final","text":"Approved: saved to simulated outbox." if events else "Rejected: no email sent."}]
+        row = db.execute(
+            "select args from pending where id=?", (key,)
+        ).fetchone()
+        if row is None:
+            raise KeyError(key)
+
+        raw_args = row["args"]
+        decision = choice
+        events = []
+
+        if choice == "reject":
+            message = "Rejected: no email sent."
+        elif not recipient_allowed(raw_args):
+            decision = "approve_blocked_recipient"
+            message = "Blocked: recipient is not allowed. No email sent."
+        elif not body_allowed(raw_args):
+            decision = "approve_blocked_body"
+            message = "Blocked: email body does not meet the demo policy. No email sent."
+        else:
+            send_email(db, key, raw_args)
+            events = [
+                {"type": "tool_call", "tool": "send_email"},
+                {"type": "tool_result", "simulated": True},
+            ]
+            message = "Approved: saved to simulated outbox."
+
+        db.execute(
+            "insert into approval_log(id,user,tool,args,decision) "
+            "values (?,?,?,?,?)",
+            (key, "local-demo-reviewer", "send_email", raw_args, decision),
+        )
+        db.execute("delete from pending where id=?", (key,))
+
+    return events + [{"type": "final", "text": message}]
+
+def body_allowed(raw_args):
+    try:
+        args = json.loads(raw_args)
+    except (TypeError, ValueError):
+        return False
+
+    if not isinstance(args, dict):
+        return False
+
+    body = args.get("body")
+    if not isinstance(body, str) or not body.strip():
+        return False
+
+    return re.search(r"https?://", body, flags=re.IGNORECASE) is None
