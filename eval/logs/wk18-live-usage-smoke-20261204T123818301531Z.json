@@ -1,0 +1,74 @@
+[
+  {
+    "case": "math",
+    "question": "What is (320 + 480) * 2?",
+    "answer": "1600",
+    "latency_ms": 105829,
+    "tool_steps": [],
+    "usage_calls": [
+      {
+        "id": 1,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 280,
+        "cached_tokens": 0,
+        "output_tokens": 75,
+        "estimated_usd": 0.00022
+      }
+    ],
+    "estimated_usd": 0.00022,
+    "issues": []
+  },
+  {
+    "case": "policy",
+    "question": "How many days of paid annual leave does an eligible employee receive for a complete calendar year?",
+    "answer": "An eligible employee receives 20 days of paid annual leave for each complete calendar year, credited monthly at 1.67 days. (Source: HR_02_Annual_Leave_Policy.txt)",
+    "latency_ms": 85105,
+    "tool_steps": [
+      [
+        "lookup_policy",
+        "ok"
+      ]
+    ],
+    "usage_calls": [
+      {
+        "id": 2,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 286,
+        "cached_tokens": 0,
+        "output_tokens": 40,
+        "estimated_usd": 0.0001515
+      },
+      {
+        "id": 3,
+        "stage": "embedding",
+        "model": "text-embedding-3-small",
+        "input_tokens": 18,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": 3.6e-07
+      },
+      {
+        "id": 4,
+        "stage": "policy_answer",
+        "model": "gpt-4o-mini-2024-07-18",
+        "input_tokens": 377,
+        "cached_tokens": 0,
+        "output_tokens": 27,
+        "estimated_usd": 7.275e-05
+      },
+      {
+        "id": 5,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 460,
+        "cached_tokens": 0,
+        "output_tokens": 305,
+        "estimated_usd": 0.000725
+      }
+    ],
+    "estimated_usd": 0.0009496099999999999,
+    "issues": []
+  }
+]

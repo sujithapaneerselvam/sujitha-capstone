@@ -1,0 +1,126 @@
+{
+  "scope": "Separate retrieval-only run using the original user questions",
+  "question_source": "wk18-live-usage-full-20261204T125037635725Z.json",
+  "collection": "capstone_chunks_v2",
+  "kb_version": "v2.w10",
+  "embedding_model": "text-embedding-3-small",
+  "k_retrieve": 20,
+  "k_final": 3,
+  "rows": [
+    {
+      "id": "P1",
+      "question": "How many days of paid annual leave does an eligible employee receive for a complete calendar year?",
+      "passages": [
+        {
+          "rank": 1,
+          "source": "HR_02_Annual_Leave_Policy.txt",
+          "text": "- Eligible employees receive twenty days of paid annual leave for each complete calendar year, credited monthly at 1.67 days. Employees joining during the year receive a prorated entitlement. - Annual leave can be requested after thirty calendar days of employment. During probation, an employee may use accrued leave with manager approval but cannot use leave not yet accrued."
+        },
+        {
+          "rank": 2,
+          "source": "HR_02_Annual_Leave_Policy.txt",
+          "text": "- Up to five unused days may carry into the next calendar year. Carried leave must be used by 31 March; unused carried leave expires unless statutory rules require otherwise. - A maximum of ten consecutive working days may normally be taken. Longer periods require approval from the department head and consultation with Human Resources."
+        },
+        {
+          "rank": 3,
+          "source": "HR_02_Annual_Leave_Policy.txt",
+          "text": "- Public holidays and weekends are not deducted when they fall between approved annual-leave dates, unless the employee's documented work schedule treats those days as normal working days. - An employee who becomes medically unfit during annual leave may request reclassification as sick leave by providing acceptable medical evidence within three working days of returning."
+        }
+      ],
+      "supporting_rank": 1,
+      "review_note": "Rank 1 confirms 20 days of paid annual leave per complete calendar year for eligible employees."
+    },
+    {
+      "id": "P2",
+      "question": "Under BrightPath policy, how far in advance should I request three consecutive days of annual leave?",
+      "passages": [
+        {
+          "rank": 1,
+          "source": "HR_02_Annual_Leave_Policy.txt",
+          "text": "- Requests for one or two days should be submitted at least three working days in advance. Requests of three or more consecutive days should be submitted at least ten working days in advance. - Managers approve requests based on available balance, delivery commitments, and minimum team coverage. Requests must not be rejected solely because another employee at the same grade has requested leave."
+        },
+        {
+          "rank": 2,
+          "source": "HR_02_Annual_Leave_Policy.txt",
+          "text": "- Eligible employees receive twenty days of paid annual leave for each complete calendar year, credited monthly at 1.67 days. Employees joining during the year receive a prorated entitlement. - Annual leave can be requested after thirty calendar days of employment. During probation, an employee may use accrued leave with manager approval but cannot use leave not yet accrued."
+        },
+        {
+          "rank": 3,
+          "source": "HR_02_Annual_Leave_Policy.txt",
+          "text": "- Public holidays and weekends are not deducted when they fall between approved annual-leave dates, unless the employee's documented work schedule treats those days as normal working days. - An employee who becomes medically unfit during annual leave may request reclassification as sick leave by providing acceptable medical evidence within three working days of returning."
+        }
+      ],
+      "supporting_rank": 1,
+      "review_note": "Rank 1 says requests for three or more consecutive days should be submitted at least ten working days in advance"
+    },
+    {
+      "id": "P3",
+      "question": "What are BrightPath's standard collaboration hours for remote employees?",
+      "passages": [
+        {
+          "rank": 1,
+          "source": "HR_03_Remote_Work_Policy.txt",
+          "text": "- Employees must work from a private, safe location with reliable internet and must remain reachable during agreed collaboration hours from 10:00 a.m. to 4:00 p.m. IST. - Corporate information may be accessed only through approved accounts and devices. VPN and MFA are mandatory when connecting from a public or shared network."
+        },
+        {
+          "rank": 2,
+          "source": "HR_01_Employee_Onboarding_Guide.txt",
+          "text": "- The hiring manager nominates a workplace buddy and submits laptop, email, VPN, repository, and business-application requests no later than three working days before joining. - The first-day orientation begins at 10:00 a.m. Indian Standard Time. Remote employees join through the invitation in the corporate calendar; office employees report to reception with photo identification."
+        },
+        {
+          "rank": 3,
+          "source": "HR_03_Remote_Work_Policy.txt",
+          "text": "This policy sets expectations for working away from a BrightPath office. It balances flexibility with collaboration, security, customer commitments, workplace safety, and legal restrictions on working from another location."
+        }
+      ],
+      "supporting_rank": 1,
+      "review_note": "Rank 1 gives the remote collaboration hours as 10:00 a.m. to 4:00 p.m. IST."
+    },
+    {
+      "id": "P4",
+      "question": "Which family members can a BrightPath employee register as medical-plan dependants?",
+      "passages": [
+        {
+          "rank": 1,
+          "source": "HR_04_Employee_Benefits_Guide.txt",
+          "text": "- The core medical premium is paid by BrightPath. Optional enhanced coverage and certain dependant additions may require an employee contribution shown before confirmation. - Cashless treatment is available only through participating providers and depends on insurer pre-authorisation. Emergency admission should be reported to the insurer as soon as reasonably possible."
+        },
+        {
+          "rank": 2,
+          "source": "HR_04_Employee_Benefits_Guide.txt",
+          "text": "- Medical coverage begins on the employee's joining date after required enrolment data is accepted. Eligible dependants are a spouse or declared partner, up to two dependent children, and either parents or parents-in-law. - New employees must review dependant details within fifteen calendar days. Later additions are permitted after a qualifying life event or during the annual enrolment window."
+        },
+        {
+          "rank": 3,
+          "source": "HR_04_Employee_Benefits_Guide.txt",
+          "text": "This guide summarises BrightPath's fictional employee benefits and explains enrolment, evidence, claim support, and common limitations. Formal insurer terms and statutory rules take priority if this summary conflicts with a plan document."
+        }
+      ],
+      "supporting_rank": 2,
+      "review_note": "Rank 2 lists a spouse or declared partner, up to two dependent children, and either parents or parents-in-law."
+    },
+    {
+      "id": "P5",
+      "question": "Under BrightPath's travel policy, which flight class should I book for a four-hour business flight?",
+      "passages": [
+        {
+          "rank": 1,
+          "source": "HR_05_Travel_and_Expense_Policy.txt",
+          "text": "- Economy class is required for flights under six hours. Premium economy may be approved for longer flights; business class requires an approved medical accommodation or executive exception. - Hotels should be within the city limit shown in the travel portal. When no compliant hotel is available, the traveller records a reason and obtains approval before booking."
+        },
+        {
+          "rank": 2,
+          "source": "HR_05_Travel_and_Expense_Policy.txt",
+          "text": "This document applies to employees and approved contractors travelling on brightpath business. Employees are responsible for reading the relevant requirements, providing accurate information, and completing required actions on time. Managers confirm business need, coverage, and approvals. Finance Operations owns this document, answers interpretation questions, and reviews exceptions."
+        },
+        {
+          "rank": 3,
+          "source": "HR_03_Remote_Work_Policy.txt",
+          "text": "This policy sets expectations for working away from a BrightPath office. It balances flexibility with collaboration, security, customer commitments, workplace safety, and legal restrictions on working from another location."
+        }
+      ],
+      "supporting_rank": 1,
+      "review_note": "Rank 1 requires economy class for flights under six hours, which includes the four-hour flight in the question."
+    }
+  ]
+}

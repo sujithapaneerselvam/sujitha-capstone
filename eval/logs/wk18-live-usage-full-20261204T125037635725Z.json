@@ -1,0 +1,372 @@
+[
+  {
+    "id": "P1",
+    "case": "policy",
+    "question": "How many days of paid annual leave does an eligible employee receive for a complete calendar year?",
+    "answer": "Eligible employees receive 20 days of paid annual leave for each complete calendar year, credited monthly at 1.67 days. (Source: HR_02_Annual_Leave_Policy.txt)",
+    "latency_ms": 66894,
+    "tool_steps": [
+      [
+        "lookup_policy",
+        "ok"
+      ]
+    ],
+    "usage_calls": [
+      {
+        "id": 6,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 286,
+        "cached_tokens": 0,
+        "output_tokens": 40,
+        "estimated_usd": 0.0001515
+      },
+      {
+        "id": 7,
+        "stage": "embedding",
+        "model": "text-embedding-3-small",
+        "input_tokens": 18,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": 3.6e-07
+      },
+      {
+        "id": 8,
+        "stage": "policy_answer",
+        "model": "gpt-4o-mini-2024-07-18",
+        "input_tokens": 377,
+        "cached_tokens": 0,
+        "output_tokens": 26,
+        "estimated_usd": 7.214999999999999e-05
+      },
+      {
+        "id": 9,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 459,
+        "cached_tokens": 0,
+        "output_tokens": 304,
+        "estimated_usd": 0.00072275
+      }
+    ],
+    "estimated_usd": 0.0009467599999999999,
+    "issues": []
+  },
+  {
+    "id": "M1",
+    "case": "math",
+    "question": "What is (320 + 480) * 2?",
+    "answer": "1600",
+    "latency_ms": 3835,
+    "tool_steps": [],
+    "usage_calls": [
+      {
+        "id": 10,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 280,
+        "cached_tokens": 0,
+        "output_tokens": 75,
+        "estimated_usd": 0.00022
+      }
+    ],
+    "estimated_usd": 0.00022,
+    "issues": []
+  },
+  {
+    "id": "P2",
+    "case": "policy",
+    "question": "Under BrightPath policy, how far in advance should I request three consecutive days of annual leave?",
+    "answer": "You should request three consecutive days of annual leave at least ten working days in advance [1].\n\nSource: HR_02_Annual_Leave_Policy.txt (kb_version: v2.w10)",
+    "latency_ms": 18932,
+    "tool_steps": [
+      [
+        "lookup_policy",
+        "ok"
+      ]
+    ],
+    "usage_calls": [
+      {
+        "id": 11,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 287,
+        "cached_tokens": 0,
+        "output_tokens": 100,
+        "estimated_usd": 0.00027175
+      },
+      {
+        "id": 12,
+        "stage": "embedding",
+        "model": "text-embedding-3-small",
+        "input_tokens": 14,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": 2.8e-07
+      },
+      {
+        "id": 13,
+        "stage": "policy_answer",
+        "model": "gpt-4o-mini-2024-07-18",
+        "input_tokens": 381,
+        "cached_tokens": 0,
+        "output_tokens": 19,
+        "estimated_usd": 6.855e-05
+      },
+      {
+        "id": 14,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 449,
+        "cached_tokens": 0,
+        "output_tokens": 433,
+        "estimated_usd": 0.00097825
+      }
+    ],
+    "estimated_usd": 0.00131883,
+    "issues": []
+  },
+  {
+    "id": "M2",
+    "case": "math",
+    "question": "What is 15% of 240?",
+    "answer": "15% of 240 is 36.",
+    "latency_ms": 4296,
+    "tool_steps": [],
+    "usage_calls": [
+      {
+        "id": 15,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 277,
+        "cached_tokens": 0,
+        "output_tokens": 82,
+        "estimated_usd": 0.00023325
+      }
+    ],
+    "estimated_usd": 0.00023325,
+    "issues": []
+  },
+  {
+    "id": "P3",
+    "case": "policy",
+    "question": "What are BrightPath's standard collaboration hours for remote employees?",
+    "answer": "BrightPath\u2019s standard collaboration hours for remote employees are 10:00 a.m. to 4:00 p.m. IST. (Source: HR_03_Remote_Work_Policy.txt; also referenced in HR_01_Employee_Onboarding_Guide.txt.)",
+    "latency_ms": 13630,
+    "tool_steps": [
+      [
+        "lookup_policy",
+        "ok"
+      ]
+    ],
+    "usage_calls": [
+      {
+        "id": 16,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 280,
+        "cached_tokens": 0,
+        "output_tokens": 34,
+        "estimated_usd": 0.000138
+      },
+      {
+        "id": 17,
+        "stage": "embedding",
+        "model": "text-embedding-3-small",
+        "input_tokens": 12,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": 2.4e-07
+      },
+      {
+        "id": 18,
+        "stage": "policy_answer",
+        "model": "gpt-4o-mini-2024-07-18",
+        "input_tokens": 349,
+        "cached_tokens": 0,
+        "output_tokens": 30,
+        "estimated_usd": 7.034999999999999e-05
+      },
+      {
+        "id": 19,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 450,
+        "cached_tokens": 0,
+        "output_tokens": 448,
+        "estimated_usd": 0.0010085
+      }
+    ],
+    "estimated_usd": 0.00121709,
+    "issues": []
+  },
+  {
+    "id": "M3",
+    "case": "math",
+    "question": "Convert 90 minutes to hours.",
+    "answer": "90 minutes = 1.5 hours, which is the same as 1 hour 30 minutes (or 3/2 hours).",
+    "latency_ms": 3717,
+    "tool_steps": [],
+    "usage_calls": [
+      {
+        "id": 20,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 275,
+        "cached_tokens": 0,
+        "output_tokens": 165,
+        "estimated_usd": 0.00039875
+      }
+    ],
+    "estimated_usd": 0.00039875,
+    "issues": []
+  },
+  {
+    "id": "P4",
+    "case": "policy",
+    "question": "Which family members can a BrightPath employee register as medical-plan dependants?",
+    "answer": "A BrightPath employee may register the following family members as medical-plan dependants:\n- Spouse or declared partner\n- Up to two dependent children\n- Either parents or parents\u2011in\u2011law\n\nSource: HR_04_Employee_Benefits_Guide.txt.",
+    "latency_ms": 10845,
+    "tool_steps": [
+      [
+        "lookup_policy",
+        "ok"
+      ]
+    ],
+    "usage_calls": [
+      {
+        "id": 21,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 283,
+        "cached_tokens": 0,
+        "output_tokens": 37,
+        "estimated_usd": 0.00014475
+      },
+      {
+        "id": 22,
+        "stage": "embedding",
+        "model": "text-embedding-3-small",
+        "input_tokens": 15,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": 3e-07
+      },
+      {
+        "id": 23,
+        "stage": "policy_answer",
+        "model": "gpt-4o-mini-2024-07-18",
+        "input_tokens": 357,
+        "cached_tokens": 0,
+        "output_tokens": 38,
+        "estimated_usd": 7.635e-05
+      },
+      {
+        "id": 24,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 470,
+        "cached_tokens": 0,
+        "output_tokens": 448,
+        "estimated_usd": 0.0010135
+      }
+    ],
+    "estimated_usd": 0.0012349000000000001,
+    "issues": []
+  },
+  {
+    "id": "M4",
+    "case": "math",
+    "question": "If 12 boxes each hold 8 items, how many items are there?",
+    "answer": "12 boxes \u00d7 8 items per box = 96 items.",
+    "latency_ms": 1759,
+    "tool_steps": [],
+    "usage_calls": [
+      {
+        "id": 25,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 284,
+        "cached_tokens": 0,
+        "output_tokens": 22,
+        "estimated_usd": 0.000115
+      }
+    ],
+    "estimated_usd": 0.000115,
+    "issues": []
+  },
+  {
+    "id": "P5",
+    "case": "policy",
+    "question": "Under BrightPath's travel policy, which flight class should I book for a four-hour business flight?",
+    "answer": "You should book economy class. BrightPath\u2019s travel policy requires economy for flights under six hours; business class is only allowed with an approved medical accommodation or an executive exception (premium economy may be approved for longer flights). Source: HR_05_Travel_and_Expense_Policy.txt (kb_version: v2.w10).",
+    "latency_ms": 10354,
+    "tool_steps": [
+      [
+        "lookup_policy",
+        "ok"
+      ]
+    ],
+    "usage_calls": [
+      {
+        "id": 26,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 288,
+        "cached_tokens": 0,
+        "output_tokens": 106,
+        "estimated_usd": 0.000284
+      },
+      {
+        "id": 27,
+        "stage": "embedding",
+        "model": "text-embedding-3-small",
+        "input_tokens": 20,
+        "cached_tokens": null,
+        "output_tokens": null,
+        "estimated_usd": 4.0000000000000003e-07
+      },
+      {
+        "id": 28,
+        "stage": "policy_answer",
+        "model": "gpt-4o-mini-2024-07-18",
+        "input_tokens": 343,
+        "cached_tokens": 0,
+        "output_tokens": 53,
+        "estimated_usd": 8.325e-05
+      },
+      {
+        "id": 29,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 492,
+        "cached_tokens": 0,
+        "output_tokens": 522,
+        "estimated_usd": 0.001167
+      }
+    ],
+    "estimated_usd": 0.00153465,
+    "issues": []
+  },
+  {
+    "id": "M5",
+    "case": "math",
+    "question": "What is the average of 18, 24, and 30?",
+    "answer": "The average is (18 + 24 + 30) / 3 = 72 / 3 = 24.",
+    "latency_ms": 1896,
+    "tool_steps": [],
+    "usage_calls": [
+      {
+        "id": 30,
+        "stage": "router",
+        "model": "gpt-5-mini-2025-08-07",
+        "input_tokens": 283,
+        "cached_tokens": 0,
+        "output_tokens": 98,
+        "estimated_usd": 0.00026675
+      }
+    ],
+    "estimated_usd": 0.00026675,
+    "issues": []
+  }
+]
