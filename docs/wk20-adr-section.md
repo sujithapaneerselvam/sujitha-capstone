@@ -1,9 +1,24 @@
 ## Week 20 — One agent with scoped tools
 
-Keep the existing BrightPath graph and add validate_citations for numbered-reference checks and prepare_email_draft for a structured unsent draft. The existing lookup_policy owns retrieval. Drafting does not grant permission to deliver email. A well-formed citation can still point to a passage that fails to support the answer.
+**Decision:** Keep one BrightPath graph agent. `lookup_policy` remains
+responsible for retrieval. Keep `validate_citations` as a check on numbered
+references, and retain `prepare_email_draft` for explicit drafting requests.
+The draft tool produces an unsent draft; delivery requires separate approval.
 
-After evaluation, replace this paragraph with: run ID; tool calls by name; observed task success, cost and latency versus M3; one concrete failure or limitation; and the decision to keep, revise or remove each new tool. Append the finished section to docs/adr/0001-capstone-framing.md.
+In `wk20-v2`, all 30 attempted tool calls succeeded: 19 policy lookups and
+11 citation checks. Only 8/20 answers met the full task requirements.
+On q11, the citation numbers were valid, but the first-contact advice was
+misleading. Keep the numbering check and add a separate check that the
+cited passage supports the specific advice. The draft tool was called
+zero times, so this run provides no evidence of its effectiveness.
 
-Decision: retain one BrightPath agent with specialized tools. In wk20-v2, all 30 attempted tool calls succeeded: 19 policy lookups and 11 citation checks. However, only 8/20 answers met the full task requirements. On q11, the citation numbering was valid even though the first-contact guidance was misleading. The next improvement is to check whether the cited passage supports the specific advice in the answer.
+A separate retrieval-only rerun found at least one supporting clause in
+the top three passages for 14/16 answerable questions. Retain q08 and q09
+as regression cases: retrieval missed the security-hotline instruction
+and the first-day onboarding checklist.
 
-The separate retrieval-only rerun found supporting evidence for 14/16 answerable questions. Keep q08 and q09 as regression cases: retrieval missed the security-hotline instruction and the first-day onboarding checklist. The email-draft tool was not exercised by this golden set. No multi-agent comparison was run, and cost per query was unmeasured for wk20-v2.
+M3 recorded 10/10 task successes and p50/p95 latency of 7,325/66,894 ms.
+Week 20 recorded 8/20 and 13,202/47,367 ms. The question sets differed,
+so these figures do not establish a performance change. M3 estimated
+$0.00074860 per query; Week 20 cost was unmeasured. No live multi-agent
+comparison was performed.
