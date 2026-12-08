@@ -12,8 +12,7 @@ from pathlib import Path
 from src.pipeline.settings import Settings
 from src.rag.qdrant_store import QdrantStore, load_store
 from src.rag.qdrant_store import _get_client
-from src.rag import cache
-from pathlib import Path
+from src.rag.cache import SemanticCache
 from dotenv import load_dotenv
 from qdrant_client.models import Filter, IsEmptyCondition, PayloadField
 
@@ -88,6 +87,10 @@ def ask_rag(
     k: int = 3,
     cache_threshold: float = 0.95,
     use_cache: bool = True,
+    *,
+    semantic_cache: SemanticCache | None = None,
+    kb_version: str | None = None,
+
 ) -> dict[str, Any]:
     """Cache-first RAG pipeline.
 
@@ -96,29 +99,34 @@ def ask_rag(
     2. Return a semantic-cache answer when similarity >= threshold.
     3. Otherwise retrieve live chunks, call the LLM, and cache the answer.
     """
+    if use_cache and (semantic_cache is None or not kb_version):
+        raise ValueError("Cached runs require semantic_cache and kb_version")
     if store is None:
         store = load_store()
 
     client = _openai()
     question_embedding = None
 
-    # Layer 1: semantic cache
+        # Layer 1: semantic cache
     if use_cache:
-        question_embedding = client.embeddings.create(
-            model="text-embedding-3-small",
-            input=[question],
-        ).data[0].embedding
-
-        hit = cache.lookup(
+        question_embedding = embed_query(question)
+        hit = semantic_cache.lookup(
             question_embedding,
+            kb_version=kb_version,
             threshold=cache_threshold,
         )
 
-        if hit:
+        evidence = (hit or {}).get("citations") or []
+        if hit and evidence and all(
+            isinstance(item, dict)
+            and item.get("source")
+            and item.get("chunk_id") is not None
+            for item in evidence
+        ):
             return {
                 "answer": hit["answer"],
-                "sources": [],
-                "chunk_ids": [],
+                "sources": [item["source"] for item in evidence],
+                "chunk_ids": [item["chunk_id"] for item in evidence],
                 "tokens_in": 0,
                 "tokens_out": 0,
                 "n_input_tokens": 0,
@@ -128,7 +136,6 @@ def ask_rag(
                 "similarity": hit["similarity"],
                 "matched": hit["matched_question"],
             }
-
     # Cache miss: execute the existing RAG pipeline
     retrieved = retrieve(store, question, k=k)
 
@@ -169,18 +176,18 @@ def ask_rag(
         else 0
     )
 
-    # Store fresh answer for the next semantically similar question
-    if use_cache:
-        if question_embedding is None:
-            question_embedding = client.embeddings.create(
-                model="text-embedding-3-small",
-                input=[question],
-            ).data[0].embedding
-
-        cache.put(
+        # Preserve the same source and chunk IDs on a later cache hit.
+    if use_cache and retrieved and answer.strip():
+        semantic_cache.store(
+            query_vector=question_embedding,
             question=question,
-            embedding=question_embedding,
             answer=answer,
+            kb_version=kb_version,
+            citations=[
+                {"source": item["source_id"], "chunk_id": item["chunk_id"]}
+                for item in retrieved
+            ],
+
         )
 
     return {

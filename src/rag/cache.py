@@ -211,3 +211,7 @@ class SemanticCache:
             }
         finally:
             conn.close()
+def open_semantic_cache() -> SemanticCache:
+    """Open the same repo-root cache from the API, CLI, or measurement script."""
+    db_path = Path(__file__).resolve().parents[2] / "results.db"
+    return SemanticCache(db_path)

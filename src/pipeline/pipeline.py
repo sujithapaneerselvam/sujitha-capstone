@@ -335,80 +335,70 @@ def ingest_or_update_source(
     doc_type: str = "general",
     clear_cache_after: bool = True,
 ) -> dict:
-    """Prepare replacement chunks, then tombstone, insert, and clear cache."""
+    """Replace one source's live chunks and invalidate cached answers."""
     import uuid
     from pathlib import Path
+    from tempfile import TemporaryDirectory
 
     from qdrant_client.models import PointStruct
-    from src.ingest.pipeline import chunk_document, enrich_metadata, scrub_pii
-    from src.rag import cache
+    from src.ingest.pipeline import (
+        parse_document, chunk_document, scrub_chunks, finalize_metadata,
+    )
+    from src.rag.cache import open_semantic_cache
+    from src.rag.qdrant_store import embed_one
 
     if store.collection != "capstone_chunks_v2":
         raise ValueError(f"Unexpected collection: {store.collection}")
 
-    # Prepare everything before touching existing Qdrant points.
-    source_path = Path(source)
-    chunk_texts = chunk_document(body, max_size=400)
+    filename = Path(source).name
+    if not filename or source != filename:
+        raise ValueError("source must be a filename, not a directory path")
+    if Path(filename).suffix.lower() not in {".txt", ".md"}:
+        raise ValueError("This updater supports .txt and .md files only")
+    if not body.strip():
+        raise ValueError(f"Empty document: {source}")
 
-    chunks = []
-    for index, text in enumerate(chunk_texts):
-        scrubbed, flags = scrub_pii(text)
-        if scrubbed.strip():
-            chunks.append(
-                enrich_metadata(
-                    scrubbed,
-                    source_path,
-                    index,
-                    len(flags),
-                )
-            )
+    # Parse the supplied replacement body, not an older file in data/corpus.
+    with TemporaryDirectory() as directory:
+        path = Path(directory) / filename
+        path.write_text(body, encoding="utf-8")
+        doc = parse_document(path)
 
+    doc.source = source
+    if doc_type != "general":
+        doc.doc_type = doc_type
+
+    chunks = chunk_document(doc, max_size=400, overlap=50)
+    chunks = [c for c in scrub_chunks(chunks) if c.text.strip()]
     if not chunks:
         raise ValueError(f"No usable chunks produced for {source}")
+    chunks = finalize_metadata(chunks)
 
-    # The W8 pipeline has no embed_texts() helper, so use its OpenAI client.
-    from src.ingest.pipeline import _get_openai
-
-    vectors = []
-    client = _get_openai()
-    for start in range(0, len(chunks), 100):
-        batch = chunks[start:start + 100]
-        response = client.embeddings.create(
-            model="text-embedding-3-small",
-            input=[chunk["text"] for chunk in batch],
-        )
-        vectors.extend(item.embedding for item in response.data)
-
-    if len(vectors) != len(chunks):
-        raise RuntimeError("Embedding count does not match chunk count")
-
+    # Finish preparation before changing any existing Qdrant points.
     points = [
         PointStruct(
             id=str(uuid.uuid4()),
-            vector=vector,
-            payload={
-                **chunk,
-                "source": source,
-                "doc_type": source_path.suffix.lstrip(".") or doc_type,
-            },
+            vector=embed_one(chunk.text, model="text-embedding-3-small"),
+            payload={**chunk.metadata, "text": chunk.text},
         )
-        for chunk, vector in zip(chunks, vectors)
+        for chunk in chunks
     ]
 
-    # Qdrant writes happen only after parsing, scrubbing, and embedding succeed.
-    n_tombstoned = tombstone_source(store, source)
-    store.client.upsert(
-        collection_name=store.collection,
-        points=points,
-        wait=True,
-    )
-
-    n_cleared = cache.clear() if clear_cache_after else 0
+    cache = open_semantic_cache() if clear_cache_after else None
+    # Tombstoning and upserting are separate writes. Even a failed write
+    # may have changed the KB, so invalidate the cache on that path too.
+    try:
+        n_tombstoned = tombstone_source(store, source)
+        store.client.upsert(
+            collection_name=store.collection,
+            points=points,
+            wait=True,
+        )
+    finally:
+        n_cleared = cache.clear() if cache is not None else 0
 
     return {
         "tombstoned": n_tombstoned,
         "ingested": len(points),
         "cache_cleared": n_cleared,
     }
-
-

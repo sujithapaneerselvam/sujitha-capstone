@@ -1,65 +1,77 @@
-"""Measure cost + latency delta from W9 → W10 (with caching).
+"""Compare cold and warm semantic-cache passes on the same golden set."""
 
-Runs the golden set twice:
-  Pass 1 (cold): cache empty; every query pays full RAG cost
-  Pass 2 (warm): cache primed; ideally every query hits
-"""
-import json, time
+import argparse
+import json
+import math
 from pathlib import Path
+from statistics import median
+from tempfile import TemporaryDirectory
+from time import perf_counter
 
+from src.rag.cache import SemanticCache
 from src.rag.qdrant_rag import ask_rag
-from src.rag import cache
 
-GOLDEN = Path("data/golden_set.jsonl")
-golden = [json.loads(l) for l in GOLDEN.read_text().splitlines() if l]
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_GOLDEN = ROOT / "data" / "golden_set.jsonl"
 
-# Prices per 1M tokens (Aug 2026 — verify)
-PRICING = {
-    "input":       0.15,
-    "output":      0.60,
-    "input_cached":0.075,
-    "embed":       0.02,
-}
 
-def cost_of(res: dict, q_len_tokens: int) -> float:
-    if res["cache_hit"]:
-        # Only paid for the query embedding
-        return q_len_tokens * PRICING["embed"] / 1_000_000
-    fresh = res["n_input_tokens"] - res["n_cached_input_tokens"]
-    return (
-        res["n_cached_input_tokens"] * PRICING["input_cached"] / 1_000_000
-        + fresh                      * PRICING["input"]        / 1_000_000
-        + res["n_output_tokens"]     * PRICING["output"]       / 1_000_000
-        + q_len_tokens               * PRICING["embed"]        / 1_000_000
-    )
+def run_pass(label, questions, cache, kb_version):
+    latencies = []
+    hits = 0
 
-def run_pass(label):
-    latencies, cost = [], 0.0
-    n_hits, n_misses = 0, 0
-    for q in golden:
-        t0 = time.time()
-        res = ask_rag(q["question"])
-        latencies.append((time.time() - t0) * 1000)
-        cost += cost_of(res, q_len_tokens=len(q["question"].split()))
-        if res["cache_hit"]: n_hits += 1
-        else: n_misses += 1
-    latencies.sort()
-    return {"label": label, "cost": cost,
-            "p50_ms": latencies[len(latencies)//2],
-            "p95_ms": latencies[int(len(latencies)*0.95)],
-            "hits": n_hits, "misses": n_misses}
+    for question in questions:
+        started = perf_counter()
+        result = ask_rag(
+            question,
+            use_cache=True,
+            semantic_cache=cache,
+            kb_version=kb_version,
+        )
+        latencies.append((perf_counter() - started) * 1000)
+        hits += int(result["cache_hit"])
 
-cache.clear()
-cold = run_pass("cold")
-warm = run_pass("warm")
+    ordered = sorted(latencies)
+    return {
+        "pass": label,
+        "questions": len(ordered),
+        "hits": hits,
+        "misses": len(ordered) - hits,
+        "p50_ms": round(median(ordered), 2),
+        "p95_ms": round(ordered[math.ceil(0.95 * len(ordered)) - 1], 2),
+        "cost_usd": None,
+    }
 
-print(f"══ W10 cost + latency ══\n")
-print(f"  {'Pass':<8s} {'hits':>5s} {'p50':>7s} {'p95':>7s} {'total cost':>12s}")
-for p in [cold, warm]:
-    print(f"  {p['label']:<8s} {p['hits']:>5d} {p['p50_ms']:>6.0f}ms {p['p95_ms']:>6.0f}ms  ${p['cost']:>10.5f}")
 
-if cold['cost']:
-    saved_pct = 100 * (cold['cost'] - warm['cost']) / cold['cost']
-    print(f"\n  Warm-pass cost saved: {saved_pct:.1f}%")
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--kb-version", required=True,
+                        help="Version of the KB actually being evaluated")
+    parser.add_argument("--golden", type=Path, default=DEFAULT_GOLDEN)
+    args = parser.parse_args()
 
-# Save numbers to wk10-snapshot.md (create the file per template below)
+    questions = [
+        json.loads(line)["question"]
+        for line in args.golden.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    if not questions:
+        raise SystemExit(f"No questions found in {args.golden}")
+
+    # Start empty, then reuse the SAME cache for the warm pass.
+    with TemporaryDirectory() as directory:
+        cache = SemanticCache(Path(directory) / "measurement.db")
+        results = [
+            run_pass(label, questions, cache, args.kb_version)
+            for label in ("cold", "warm")
+        ]
+
+    print(json.dumps({
+        "kb_version": args.kb_version,
+        "golden_set": str(args.golden),
+        "results": results,
+        "cost_note": "Unmeasured: complete embedding token usage was not recorded.",
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

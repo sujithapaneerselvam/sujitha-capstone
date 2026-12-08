@@ -20,6 +20,8 @@ retrieval hit for those rows by design, so the raw count was 16/20. Among
 questions with an expected source, all three configurations achieved 16/16.
 Assess abstention separately for Q17–Q20; this table does not report its results.
 
+W6 latency — run 1787823347 (300/30): Mean 1,845.60 ms across 20 questions. The original per-request timings were not located in the repository, so p50 and p95 are unavailable.
+
 ## Conclusion
 
 The Week 6 recommendation was 300-character chunks with 30-character overlap.

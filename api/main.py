@@ -73,8 +73,8 @@ def _get_cache():
     global _cache
     if _cache is None:
         try:
-            from src.rag.cache import SemanticCache
-            _cache = SemanticCache("results.db")
+            from src.rag.cache import open_semantic_cache
+            _cache = open_semantic_cache()
             log.info("Semantic cache initialized")
         except Exception as e:
             log.warning("Cache unavailable: %s", e)

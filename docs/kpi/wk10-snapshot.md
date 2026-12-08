@@ -37,3 +37,14 @@ source metadata (`sources=[]`). Cold or cache-bypassed responses must
 be used for source and grounding evaluation. The HTTP `/ask_batched`
 endpoint still uses its separate retrieval and answer pipeline, so
 these cache measurements apply to direct `ask_rag()` calls.
+## Follow-up verification
+Four offline tests passed. A repeated question on the same KB version returned the cached answer with the original source and chunk ID; retrieval and chat generation each ran once across the two requests. The cold/warm measurement script now uses a temporary cache shared between passes. Its CLI was checked with --help; no new live latency or cost figures were collected.
+
+The offline update test passed. The updater processed replacement policy text, preserved the source and chunk IDs in the proposed Qdrant payloads, and cleared the old answer from a temporary SQLite cache. Embeddings and Qdrant writes were mocked. This verifies the successful update path; it does not measure live latency or cost.
+Five offline tests passed. A repeated question reused the cached answer
+and preserved its source and chunk ID. After a policy update, the old
+cached answer became a miss even when the KB version stayed the same.
+The update test used a temporary SQLite cache and mocked embeddings and
+Qdrant writes; it did not measure live latency or cost.
+
+[Test output](../../eval/logs/wk10-cache-lifecycle-verification.txt)
