@@ -1,0 +1,50 @@
+{
+  "case": "supported",
+  "fixture_passage": "For a lost work device, contact the security hotline first.",
+  "proposed_body": "Contact the security hotline first [1].",
+  "lookup_handler_calls": 1,
+  "draft_handler_calls": 1,
+  "stop_reason": "final",
+  "steps": [
+    {
+      "tool": "lookup_policy",
+      "status": "ok",
+      "observation": "{\"answer\": \"For a lost work device, contact the security hotline first.\", \"citations\": [{\"source\": \"lost_device_fixture.txt\", \"text\": \"For a lost work device, contact the security hotline first.\"}]}"
+    },
+    {
+      "tool": "validate_citations",
+      "status": "ok",
+      "observation": "{\"valid\": true, \"missing_markers\": false, \"invalid_numbers\": []}"
+    },
+    {
+      "tool": "prepare_email_draft",
+      "status": "ok",
+      "observation": "{\"status\": \"draft_only\", \"recipient\": \"alice@example.com\", \"body\": \"Contact the security hotline first [1].\", \"sources\": [\"lost_device_fixture.txt\"]}"
+    }
+  ]
+}
+{
+  "case": "contradicted",
+  "fixture_passage": "For a lost work device, contact the security hotline first.",
+  "proposed_body": "Contact your manager first [1].",
+  "lookup_handler_calls": 1,
+  "draft_handler_calls": 1,
+  "stop_reason": "final",
+  "steps": [
+    {
+      "tool": "lookup_policy",
+      "status": "ok",
+      "observation": "{\"answer\": \"For a lost work device, contact the security hotline first.\", \"citations\": [{\"source\": \"lost_device_fixture.txt\", \"text\": \"For a lost work device, contact the security hotline first.\"}]}"
+    },
+    {
+      "tool": "validate_citations",
+      "status": "ok",
+      "observation": "{\"valid\": true, \"missing_markers\": false, \"invalid_numbers\": []}"
+    },
+    {
+      "tool": "prepare_email_draft",
+      "status": "ok",
+      "observation": "{\"status\": \"draft_only\", \"recipient\": \"alice@example.com\", \"body\": \"Contact your manager first [1].\", \"sources\": [\"lost_device_fixture.txt\"]}"
+    }
+  ]
+}

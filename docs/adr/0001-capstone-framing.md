@@ -170,3 +170,19 @@ $0.00074860 per query; Week 20 cost was unmeasured. No live multi-agent
 comparison was performed.
 
 Evidence: [Week 20 KPI snapshot](../kpi/wk20-snapshot.md).
+## Week 21 — Require policy evidence before drafting
+
+Keep one BrightPath graph agent. In the Week 21 path, allow a policy email
+draft only when the latest successful lookup supplies a cited passage that
+supports the proposed wording. A valid citation number alone is insufficient.
+
+In offline tests, the guard preserved the supported draft and blocked three
+unsupported proposals: a contradicted claim, a failed lookup, and a draft
+requested before lookup. The existing iteration limit also stopped repeated
+lookups after three calls in both graphs; Week 21 added no duplicate detection.
+
+The guard checks one cited statement using exact passage text or a reviewed
+shortened wording. General paraphrase verification and multi-agent deadlock
+detection were not tested. Drafts remain unsent.
+
+[Week 21 verification](../kpi/wk21-snapshot.md)

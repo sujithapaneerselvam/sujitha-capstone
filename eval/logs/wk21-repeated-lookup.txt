@@ -1,0 +1,3 @@
+{"graph": "Week 20 baseline", "iterations": 3, "lookup_handler_calls": 3, "stop_reason": "max_iter", "tool_statuses": ["ok", "ok", "ok"]}
+{"graph": "Week 21 guarded", "iterations": 3, "lookup_handler_calls": 3, "stop_reason": "max_iter", "tool_statuses": ["ok", "ok", "ok"]}
+PASS: both graphs bounded the repeated lookup at the iteration limit.

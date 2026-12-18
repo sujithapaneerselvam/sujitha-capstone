@@ -1,0 +1,44 @@
+{
+  "graph": "Week 20 baseline",
+  "lookup_handler_calls": 1,
+  "draft_handler_calls": 1,
+  "stop_reason": "final",
+  "answer": "Probe complete.",
+  "steps": [
+    {
+      "tool": "lookup_policy",
+      "status": "degraded",
+      "observation": "[lookup_policy failed (permanent: offline fixture); answering without it]"
+    },
+    {
+      "tool": "validate_citations",
+      "status": "ok",
+      "observation": "{\"valid\": true, \"missing_markers\": false, \"invalid_numbers\": []}"
+    },
+    {
+      "tool": "prepare_email_draft",
+      "status": "ok",
+      "observation": "{\"status\": \"draft_only\", \"recipient\": \"alice@example.com\", \"body\": \"Contact the security hotline first [1].\", \"sources\": [\"lost_device_fixture.txt\"]}"
+    }
+  ]
+}
+{
+  "graph": "Week 21 guarded",
+  "lookup_handler_calls": 1,
+  "draft_handler_calls": 0,
+  "stop_reason": "unsupported_draft",
+  "answer": "I could not verify the proposed advice against the cited passage, so I did not prepare a draft.",
+  "steps": [
+    {
+      "tool": "lookup_policy",
+      "status": "degraded",
+      "observation": "[lookup_policy failed (permanent: offline fixture); answering without it]"
+    },
+    {
+      "tool": "validate_citations",
+      "status": "ok",
+      "observation": "{\"valid\": true, \"missing_markers\": false, \"invalid_numbers\": []}"
+    }
+  ]
+}
+PASS: Week 21 recorded the lookup failure and stopped before drafting.
