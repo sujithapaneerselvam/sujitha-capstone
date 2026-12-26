@@ -174,6 +174,25 @@ async def ask(q: Question, use_cache: bool = True):
 
     latency = int((time.time() - t0) * 1000)
 
+    # M4 evaluation only: save the actual ranked contexts used for this answer.
+    import os
+    trace_path = os.getenv("M4_RETRIEVAL_TRACE")
+    if trace_path:
+        import json
+
+        record = {
+            "question": q.question,
+            "kb_version": KB_VERSION,
+            "collection": COLLECTION,
+            "retrieval_method": result.get("retrieval_method"),
+            "cache_hit": False,
+            "chunks_used": result.get("chunks_used", 0),
+            "contexts": result.get("contexts", []),
+            "citations": result.get("citations", []),
+        }
+        with open(trace_path, "a", encoding="utf-8") as trace_file:
+            trace_file.write(json.dumps(record, ensure_ascii=False) + "\n")
+
     # Stage 3: Store in cache for next time
     if cache and q_vec is not None:
         try:
