@@ -1,0 +1,438 @@
+id,architecture,question,ideal_answer,expected_source,answer,tool_steps,ranked_passages,task_pass,grounded,retrieval_hit_at_3,review_note
+q01,multi,How many days of paid annual leave does an eligible employee receive for a complete calendar year?,20 days of paid annual leave per complete calendar year,"[""HR_02_Annual_Leave_Policy.txt""]","Eligible employees receive twenty days of paid annual leave for each complete calendar year, credited monthly at 1.67 days [1].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_02_Annual_Leave_Policy.txt)
+- Eligible employees receive twenty days of paid annual leave for each complete calendar year, credited monthly at 1.67 days. Employees joining during the year receive a prorated entitlement. - Annual leave can be requested after thirty calendar days of employment. During probation, an employee may use accrued leave with manager approval but cannot use leave not yet accrued.
+
+Lookup 1, rank 2: [2] (source: HR_02_Annual_Leave_Policy.txt)
+- Up to five unused days may carry into the next calendar year. Carried leave must be used by 31 March; unused carried leave expires unless statutory rules require otherwise. - A maximum of ten consecutive working days may normally be taken. Longer periods require approval from the department head and consultation with Human Resources.
+
+Lookup 1, rank 3: [3] (source: HR_02_Annual_Leave_Policy.txt)
+- Public holidays and weekends are not deducted when they fall between approved annual-leave dates, unless the employee's documented work schedule treats those days as normal working days. - An employee who becomes medically unfit during annual leave may request reclassification as sick leave by providing acceptable medical evidence within three working days of returning.",Yes,Yes,Yes,Rank 1 supports annual entitlement and accrual.
+q01,single,How many days of paid annual leave does an eligible employee receive for a complete calendar year?,20 days of paid annual leave per complete calendar year,"[""HR_02_Annual_Leave_Policy.txt""]","Eligible employees receive twenty days of paid annual leave for each complete calendar year, credited monthly at 1.67 days [1].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_02_Annual_Leave_Policy.txt)
+- Eligible employees receive twenty days of paid annual leave for each complete calendar year, credited monthly at 1.67 days. Employees joining during the year receive a prorated entitlement. - Annual leave can be requested after thirty calendar days of employment. During probation, an employee may use accrued leave with manager approval but cannot use leave not yet accrued.
+
+Lookup 1, rank 2: [2] (source: HR_02_Annual_Leave_Policy.txt)
+- Up to five unused days may carry into the next calendar year. Carried leave must be used by 31 March; unused carried leave expires unless statutory rules require otherwise. - A maximum of ten consecutive working days may normally be taken. Longer periods require approval from the department head and consultation with Human Resources.
+
+Lookup 1, rank 3: [3] (source: HR_02_Annual_Leave_Policy.txt)
+- Public holidays and weekends are not deducted when they fall between approved annual-leave dates, unless the employee's documented work schedule treats those days as normal working days. - An employee who becomes medically unfit during annual leave may request reclassification as sick leave by providing acceptable medical evidence within three working days of returning.",Yes,Yes,Yes,Rank 1 supports annual entitlement and accrual.
+q02,multi,How far in advance should an employee request three or more consecutive days of annual leave?,A request for three or more consecutive days of annual leave should be submitted at least 10 working days in advance.,"[""HR_02_Annual_Leave_Policy.txt""]",An employee should request three or more consecutive days of annual leave at least ten working days in advance [1].,lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_02_Annual_Leave_Policy.txt)
+- Requests for one or two days should be submitted at least three working days in advance. Requests of three or more consecutive days should be submitted at least ten working days in advance. - Managers approve requests based on available balance, delivery commitments, and minimum team coverage. Requests must not be rejected solely because another employee at the same grade has requested leave.
+
+Lookup 1, rank 2: [2] (source: HR_02_Annual_Leave_Policy.txt)
+- Eligible employees receive twenty days of paid annual leave for each complete calendar year, credited monthly at 1.67 days. Employees joining during the year receive a prorated entitlement. - Annual leave can be requested after thirty calendar days of employment. During probation, an employee may use accrued leave with manager approval but cannot use leave not yet accrued.
+
+Lookup 1, rank 3: [3] (source: HR_02_Annual_Leave_Policy.txt)
+- Public holidays and weekends are not deducted when they fall between approved annual-leave dates, unless the employee's documented work schedule treats those days as normal working days. - An employee who becomes medically unfit during annual leave may request reclassification as sick leave by providing acceptable medical evidence within three working days of returning.",Yes,Yes,Yes,Rank 1 gives the ten-working-day deadline.
+q02,single,How far in advance should an employee request three or more consecutive days of annual leave?,A request for three or more consecutive days of annual leave should be submitted at least 10 working days in advance.,"[""HR_02_Annual_Leave_Policy.txt""]",An employee should request three or more consecutive days of annual leave at least ten working days in advance [1].,lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_02_Annual_Leave_Policy.txt)
+- Requests for one or two days should be submitted at least three working days in advance. Requests of three or more consecutive days should be submitted at least ten working days in advance. - Managers approve requests based on available balance, delivery commitments, and minimum team coverage. Requests must not be rejected solely because another employee at the same grade has requested leave.
+
+Lookup 1, rank 2: [2] (source: HR_02_Annual_Leave_Policy.txt)
+- Eligible employees receive twenty days of paid annual leave for each complete calendar year, credited monthly at 1.67 days. Employees joining during the year receive a prorated entitlement. - Annual leave can be requested after thirty calendar days of employment. During probation, an employee may use accrued leave with manager approval but cannot use leave not yet accrued.
+
+Lookup 1, rank 3: [3] (source: HR_02_Annual_Leave_Policy.txt)
+- Public holidays and weekends are not deducted when they fall between approved annual-leave dates, unless the employee's documented work schedule treats those days as normal working days. - An employee who becomes medically unfit during annual leave may request reclassification as sick leave by providing acceptable medical evidence within three working days of returning.",Yes,Yes,Yes,Rank 1 gives the ten-working-day deadline.
+q03,multi,What are the standard collaboration hours for an employee working remotely?,The standard remote-work collaboration hours are 10:00 a.m. to 4:00 p.m. IST.,"[""HR_03_Remote_Work_Policy.txt""]",The standard collaboration hours for an employee working remotely are from 10:00 a.m. to 4:00 p.m. IST [1].,lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_03_Remote_Work_Policy.txt)
+- Employees must work from a private, safe location with reliable internet and must remain reachable during agreed collaboration hours from 10:00 a.m. to 4:00 p.m. IST. - Corporate information may be accessed only through approved accounts and devices. VPN and MFA are mandatory when connecting from a public or shared network.
+
+Lookup 1, rank 2: [2] (source: HR_01_Employee_Onboarding_Guide.txt)
+- The hiring manager nominates a workplace buddy and submits laptop, email, VPN, repository, and business-application requests no later than three working days before joining. - The first-day orientation begins at 10:00 a.m. Indian Standard Time. Remote employees join through the invitation in the corporate calendar; office employees report to reception with photo identification.
+
+Lookup 1, rank 3: [3] (source: HR_03_Remote_Work_Policy.txt)
+Employees must obtain written approval from People Operations, Information Security, Tax, and their department head before making arrangements. - Remote work is not a substitute for dependent care during working hours. Employees should agree a temporary schedule or request appropriate leave when sustained care is required.",Yes,Yes,Yes,Rank 1 gives the hours and IST.
+q03,single,What are the standard collaboration hours for an employee working remotely?,The standard remote-work collaboration hours are 10:00 a.m. to 4:00 p.m. IST.,"[""HR_03_Remote_Work_Policy.txt""]",The standard collaboration hours for an employee working remotely are from 10:00 a.m. to 4:00 p.m. IST [1].,lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_03_Remote_Work_Policy.txt)
+- Employees must work from a private, safe location with reliable internet and must remain reachable during agreed collaboration hours from 10:00 a.m. to 4:00 p.m. IST. - Corporate information may be accessed only through approved accounts and devices. VPN and MFA are mandatory when connecting from a public or shared network.
+
+Lookup 1, rank 2: [2] (source: HR_01_Employee_Onboarding_Guide.txt)
+- The hiring manager nominates a workplace buddy and submits laptop, email, VPN, repository, and business-application requests no later than three working days before joining. - The first-day orientation begins at 10:00 a.m. Indian Standard Time. Remote employees join through the invitation in the corporate calendar; office employees report to reception with photo identification.
+
+Lookup 1, rank 3: [3] (source: HR_03_Remote_Work_Policy.txt)
+Employees must obtain written approval from People Operations, Information Security, Tax, and their department head before making arrangements. - Remote work is not a substitute for dependent care during working hours. Employees should agree a temporary schedule or request appropriate leave when sustained care is required.",Yes,Yes,Yes,Rank 1 gives the hours and IST.
+q04,multi,Which family members can an employee register as dependants under the medical plan?,"Eligible dependants include a spouse or declared partner, up to two dependent children, and either the employee's parents or parents-in-law.","[""HR_04_Employee_Benefits_Guide.txt""]","An employee can register the following family members as dependants under the medical plan: a spouse or declared partner, up to two dependent children, and either parents or parents-in-law [1].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_04_Employee_Benefits_Guide.txt)
+- Medical coverage begins on the employee's joining date after required enrolment data is accepted. Eligible dependants are a spouse or declared partner, up to two dependent children, and either parents or parents-in-law. - New employees must review dependant details within fifteen calendar days. Later additions are permitted after a qualifying life event or during the annual enrolment window.
+
+Lookup 1, rank 2: [2] (source: HR_04_Employee_Benefits_Guide.txt)
+This document applies to eligible employees and registered dependants on the india payroll. Employees are responsible for reading the relevant requirements, providing accurate information, and completing required actions on time. Managers confirm business need, coverage, and approvals. Total Rewards Team owns this document, answers interpretation questions, and reviews exceptions.
+
+Lookup 1, rank 3: [3] (source: HR_04_Employee_Benefits_Guide.txt)
+- The core medical premium is paid by BrightPath. Optional enhanced coverage and certain dependant additions may require an employee contribution shown before confirmation. - Cashless treatment is available only through participating providers and depends on insurer pre-authorisation. Emergency admission should be reported to the insurer as soon as reasonably possible.",Yes,Yes,Yes,Rank 1 lists all categories and limits.
+q04,single,Which family members can an employee register as dependants under the medical plan?,"Eligible dependants include a spouse or declared partner, up to two dependent children, and either the employee's parents or parents-in-law.","[""HR_04_Employee_Benefits_Guide.txt""]","An employee can register the following family members as dependants under the medical plan: a spouse or declared partner, up to two dependent children, and either parents or parents-in-law [1].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_04_Employee_Benefits_Guide.txt)
+- Medical coverage begins on the employee's joining date after required enrolment data is accepted. Eligible dependants are a spouse or declared partner, up to two dependent children, and either parents or parents-in-law. - New employees must review dependant details within fifteen calendar days. Later additions are permitted after a qualifying life event or during the annual enrolment window.
+
+Lookup 1, rank 2: [2] (source: HR_04_Employee_Benefits_Guide.txt)
+This document applies to eligible employees and registered dependants on the india payroll. Employees are responsible for reading the relevant requirements, providing accurate information, and completing required actions on time. Managers confirm business need, coverage, and approvals. Total Rewards Team owns this document, answers interpretation questions, and reviews exceptions.
+
+Lookup 1, rank 3: [3] (source: HR_04_Employee_Benefits_Guide.txt)
+- The core medical premium is paid by BrightPath. Optional enhanced coverage and certain dependant additions may require an employee contribution shown before confirmation. - Cashless treatment is available only through participating providers and depends on insurer pre-authorisation. Emergency admission should be reported to the insurer as soon as reasonably possible.",Yes,Yes,Yes,Rank 1 lists all categories and limits.
+q05,multi,Which flight class should normally be booked for a business flight lasting less than six hours?,Economy class should normally be booked for a business flight lasting less than six hours.,"[""HR_05_Travel_and_Expense_Policy.txt""]","For a business flight lasting less than six hours, economy class is required. Premium economy may be approved for longer flights, while business class requires an approved medical accommodation or executive exception [1].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_05_Travel_and_Expense_Policy.txt)
+- Economy class is required for flights under six hours. Premium economy may be approved for longer flights; business class requires an approved medical accommodation or executive exception. - Hotels should be within the city limit shown in the travel portal. When no compliant hotel is available, the traveller records a reason and obtains approval before booking.
+
+Lookup 1, rank 2: [2] (source: HR_05_Travel_and_Expense_Policy.txt)
+- A traveller may choose a slightly higher fare when it avoids an unsafe overnight connection, provided the reason is recorded and the manager approves before booking.
+- A meal receipt containing food for a colleague should name the attendees and business purpose. A meal for a family member accompanying the employee remains personal.
+
+Lookup 1, rank 3: [3] (source: HR_05_Travel_and_Expense_Policy.txt)
+This policy describes how business travel is approved, booked, paid, documented, and reimbursed. The aim is to support safe and effective travel while controlling cost and maintaining an auditable record.",Yes,Yes,Yes,Rank 1 supports economy and exceptions.
+q05,single,Which flight class should normally be booked for a business flight lasting less than six hours?,Economy class should normally be booked for a business flight lasting less than six hours.,"[""HR_05_Travel_and_Expense_Policy.txt""]","For a business flight lasting less than six hours, economy class is required to be booked. Premium economy may be approved for longer flights, while business class requires an approved medical accommodation or executive exception [1].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_05_Travel_and_Expense_Policy.txt)
+- Economy class is required for flights under six hours. Premium economy may be approved for longer flights; business class requires an approved medical accommodation or executive exception. - Hotels should be within the city limit shown in the travel portal. When no compliant hotel is available, the traveller records a reason and obtains approval before booking.
+
+Lookup 1, rank 2: [2] (source: HR_05_Travel_and_Expense_Policy.txt)
+- A traveller may choose a slightly higher fare when it avoids an unsafe overnight connection, provided the reason is recorded and the manager approves before booking.
+- A meal receipt containing food for a colleague should name the attendees and business purpose. A meal for a family member accompanying the employee remains personal.
+
+Lookup 1, rank 3: [3] (source: HR_05_Travel_and_Expense_Policy.txt)
+This policy describes how business travel is approved, booked, paid, documented, and reimbursed. The aim is to support safe and effective travel while controlling cost and maintaining an auditable record.",Yes,Yes,Yes,Rank 1 supports economy and exceptions.
+q06,multi,What is the minimum required length for a BrightPath corporate password?,The length of the password must contain at least 14 characters,"[""IT_01_Password_and_MFA_Guide.txt""]",The minimum required length for a BrightPath corporate password is at least fourteen characters [1].,lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: IT_01_Password_and_MFA_Guide.txt)
+- Corporate passwords must contain at least fourteen characters. Long passphrases are recommended because they are easier to remember and more resistant to guessing. - Passwords must be unique to BrightPath and must not be reused across personal, customer, or third-party services. Sharing a password with a colleague or manager is prohibited.
+
+Lookup 1, rank 2: [2] (source: IT_01_Password_and_MFA_Guide.txt)
+This document applies to all users of brightpath corporate accounts. Employees are responsible for reading the relevant requirements, providing accurate information, and completing required actions on time. Managers confirm business need, coverage, and approvals. Identity and Access Management owns this document, answers interpretation questions, and reviews exceptions.
+
+Lookup 1, rank 3: [3] (source: IT_01_Password_and_MFA_Guide.txt)
+Document ID: IT-GDE-001
+Version: 1.0
+Owner: Identity and Access Management
+Effective date: 1 August 2026
+Review date: 1 August 2027
+Classification: Internal
+Applies to: All users of BrightPath corporate accounts
+Status: Approved for academic use",Yes,Yes,Yes,Rank 1 gives fourteen characters.
+q06,single,What is the minimum required length for a BrightPath corporate password?,The length of the password must contain at least 14 characters,"[""IT_01_Password_and_MFA_Guide.txt""]",The minimum required length for a BrightPath corporate password is at least fourteen characters [1].,lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: IT_01_Password_and_MFA_Guide.txt)
+- Corporate passwords must contain at least fourteen characters. Long passphrases are recommended because they are easier to remember and more resistant to guessing. - Passwords must be unique to BrightPath and must not be reused across personal, customer, or third-party services. Sharing a password with a colleague or manager is prohibited.
+
+Lookup 1, rank 2: [2] (source: IT_01_Password_and_MFA_Guide.txt)
+This document applies to all users of brightpath corporate accounts. Employees are responsible for reading the relevant requirements, providing accurate information, and completing required actions on time. Managers confirm business need, coverage, and approvals. Identity and Access Management owns this document, answers interpretation questions, and reviews exceptions.
+
+Lookup 1, rank 3: [3] (source: IT_01_Password_and_MFA_Guide.txt)
+Document ID: IT-GDE-001
+Version: 1.0
+Owner: Identity and Access Management
+Effective date: 1 August 2026
+Review date: 1 August 2027
+Classification: Internal
+Applies to: All users of BrightPath corporate accounts
+Status: Approved for academic use",Yes,Yes,Yes,Rank 1 gives fourteen characters.
+q07,multi,From where should an employee download the approved corporate VPN client?,Employees can download the VPN client from the corporate software centre,"[""IT_02_VPN_Setup_Guide.txt""]",Employees can download the approved corporate VPN client from the corporate software centre [1].,lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: IT_02_VPN_Setup_Guide.txt)
+- VPN access is available only from a company-managed device that shows compliant status in the device-management portal. - Employees must use the approved client from the corporate software centre. Downloads from search results, personal storage, or unverified websites are prohibited. - The VPN requires a corporate username, password, and MFA approval.
+
+Lookup 1, rank 2: [2] (source: HR_03_Remote_Work_Policy.txt)
+- Employees must work from a private, safe location with reliable internet and must remain reachable during agreed collaboration hours from 10:00 a.m. to 4:00 p.m. IST. - Corporate information may be accessed only through approved accounts and devices. VPN and MFA are mandatory when connecting from a public or shared network.
+
+Lookup 1, rank 3: [3] (source: IT_02_VPN_Setup_Guide.txt)
+This guide explains how to install, configure, use, and troubleshoot the approved VPN client. The VPN protects traffic to internal services but does not remove the employee's responsibility to use secure networks and approved devices.",Yes,Yes,Yes,Approved software centre identified.
+q07,single,From where should an employee download the approved corporate VPN client?,Employees can download the VPN client from the corporate software centre,"[""IT_02_VPN_Setup_Guide.txt""]","An employee should download the approved corporate VPN client from the corporate software centre, as downloads from search results, personal storage, or unverified websites are prohibited [1].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: IT_02_VPN_Setup_Guide.txt)
+- VPN access is available only from a company-managed device that shows compliant status in the device-management portal. - Employees must use the approved client from the corporate software centre. Downloads from search results, personal storage, or unverified websites are prohibited. - The VPN requires a corporate username, password, and MFA approval.
+
+Lookup 1, rank 2: [2] (source: HR_03_Remote_Work_Policy.txt)
+- Employees must work from a private, safe location with reliable internet and must remain reachable during agreed collaboration hours from 10:00 a.m. to 4:00 p.m. IST. - Corporate information may be accessed only through approved accounts and devices. VPN and MFA are mandatory when connecting from a public or shared network.
+
+Lookup 1, rank 3: [3] (source: IT_02_VPN_Setup_Guide.txt)
+This guide explains how to install, configure, use, and troubleshoot the approved VPN client. The VPN protects traffic to internal services but does not remove the employee's responsibility to use secure networks and approved devices.",Yes,Yes,Yes,Approved software centre identified.
+q08,multi,Who should an employee contact first after discovering that a company laptop is missing?,The first contact for a missing laptop is the security hotline. Emergency services apply only when there is danger or theft in progress,"[""IT_06_Lost_or_Stolen_Device_Procedure.txt""]","The policy regarding who an employee should contact first after discovering that a company laptop is missing cannot currently be verified, as there is no specific information available on that matter.",lookup_policy:ok,"Lookup 1, rank 1: [1] (source: HR_01_Employee_Onboarding_Guide.txt)
+- A remote engineer whose laptop has not arrived should notify both the manager and IT service desk. The manager may assign browser-based learning, but the employee must not use an unmanaged personal device for customer data.
+- If a bank document contains a different spelling of the employee's name, Payroll Operations must confirm the acceptable evidence before the first payroll cut-off.
+
+Lookup 1, rank 2: [2] (source: IT_06_Lost_or_Stolen_Device_Procedure.txt)
+- A laptop left in a taxi must be reported immediately even if the taxi company is contacting the driver. Recovery efforts and security containment can proceed at the same time.
+- A phone used only for the authenticator application still creates account risk. Security should revoke the old MFA registration before a replacement phone is enrolled.
+
+Lookup 1, rank 3: [3] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- A cracked screen caused by an accident should be reported honestly through a repair ticket. The employee should not take the laptop to a local repair shop or conceal the damage.
+- A departing employee working remotely receives approved packaging and courier instructions. The asset remains assigned until Asset Management records receipt.",No,N/A,No,No security-hotline clause; abstains.
+q08,single,Who should an employee contact first after discovering that a company laptop is missing?,The first contact for a missing laptop is the security hotline. Emergency services apply only when there is danger or theft in progress,"[""IT_06_Lost_or_Stolen_Device_Procedure.txt""]","The policy regarding whom to contact first after discovering that a company laptop is missing cannot currently be verified, as the passages do not provide specific information on this topic.",lookup_policy:ok,"Lookup 1, rank 1: [1] (source: HR_01_Employee_Onboarding_Guide.txt)
+- A remote engineer whose laptop has not arrived should notify both the manager and IT service desk. The manager may assign browser-based learning, but the employee must not use an unmanaged personal device for customer data.
+- If a bank document contains a different spelling of the employee's name, Payroll Operations must confirm the acceptable evidence before the first payroll cut-off.
+
+Lookup 1, rank 2: [2] (source: IT_06_Lost_or_Stolen_Device_Procedure.txt)
+- A laptop left in a taxi must be reported immediately even if the taxi company is contacting the driver. Recovery efforts and security containment can proceed at the same time.
+- A phone used only for the authenticator application still creates account risk. Security should revoke the old MFA registration before a replacement phone is enrolled.
+
+Lookup 1, rank 3: [3] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- A cracked screen caused by an accident should be reported honestly through a repair ticket. The employee should not take the laptop to a local repair shop or conceal the damage.
+- A departing employee working remotely receives approved packaging and courier instructions. The asset remains assigned until Asset Management records receipt.",No,N/A,No,No security-hotline clause; abstains.
+q09,multi,What account-security and remote-access activities should a new remote employee complete on the first day?,"On the first day, the employee should activate the corporate account, register MFA, confirm receipt of the equipment, install the approved VPN client, and verify that the VPN connection works using the corporate credentials and MFA.","[""HR_01_Employee_Onboarding_Guide.txt"", ""IT_01_Password_and_MFA_Guide.txt"", ""IT_02_VPN_Setup_Guide.txt""]",I cannot verify the specific account-security and remote-access activities that a new remote employee should complete on the first day. The relevant passages mention general onboarding procedures and mandatory learning but do not provide details on specific activities related to account security or remote access.,lookup_policy:ok,"Lookup 1, rank 1: [1] (source: HR_01_Employee_Onboarding_Guide.txt)
+- The hiring manager nominates a workplace buddy and submits laptop, email, VPN, repository, and business-application requests no later than three working days before joining. - The first-day orientation begins at 10:00 a.m. Indian Standard Time. Remote employees join through the invitation in the corporate calendar; office employees report to reception with photo identification.
+
+Lookup 1, rank 2: [2] (source: HR_01_Employee_Onboarding_Guide.txt)
+This guide explains what a new employee and the supporting teams must complete from acceptance of the offer through the end of the first ninety days. Its objective is to create a consistent start, ensure required access is available, and give employees clear contacts when information is missing.
+
+Lookup 1, rank 3: [3] (source: HR_01_Employee_Onboarding_Guide.txt)
+- Mandatory learning includes information security, respectful workplace conduct, data privacy, and emergency procedures. These courses must be completed within ten calendar days. - New employees receive goals for the first thirty, sixty, and ninety days from their manager. Goals should describe expected learning, initial deliverables, and the support available.",No,N/A,No,No first-day security/VPN checklist; abstains.
+q09,single,What account-security and remote-access activities should a new remote employee complete on the first day?,"On the first day, the employee should activate the corporate account, register MFA, confirm receipt of the equipment, install the approved VPN client, and verify that the VPN connection works using the corporate credentials and MFA.","[""HR_01_Employee_Onboarding_Guide.txt"", ""IT_01_Password_and_MFA_Guide.txt"", ""IT_02_VPN_Setup_Guide.txt""]",I cannot currently verify the specific account-security and remote-access activities that a new remote employee should complete on their first day.,lookup_policy:ok,"Lookup 1, rank 1: [1] (source: HR_01_Employee_Onboarding_Guide.txt)
+- The hiring manager nominates a workplace buddy and submits laptop, email, VPN, repository, and business-application requests no later than three working days before joining. - The first-day orientation begins at 10:00 a.m. Indian Standard Time. Remote employees join through the invitation in the corporate calendar; office employees report to reception with photo identification.
+
+Lookup 1, rank 2: [2] (source: HR_01_Employee_Onboarding_Guide.txt)
+This guide explains what a new employee and the supporting teams must complete from acceptance of the offer through the end of the first ninety days. Its objective is to create a consistent start, ensure required access is available, and give employees clear contacts when information is missing.
+
+Lookup 1, rank 3: [3] (source: HR_01_Employee_Onboarding_Guide.txt)
+- Mandatory learning includes information security, respectful workplace conduct, data privacy, and emergency procedures. These courses must be completed within ten calendar days. - New employees receive goals for the first thirty, sixty, and ninety days from their manager. Goals should describe expected learning, initial deliverables, and the support available.",No,N/A,No,No first-day security/VPN checklist; abstains.
+q10,multi,What precautions should an employee take before accessing internal services from public Wi-Fi?,"Public WIFI should be treated as untrusted,hence before connecting verify the network name and disable automatic connection and also connect to VPN to access the internal resources with an approved managed device and MFA","[""HR_03_Remote_Work_Policy.txt"", ""IT_01_Password_and_MFA_Guide.txt"", ""IT_02_VPN_Setup_Guide.txt""]","The precautions an employee should take before accessing internal services from public locations include the following:
+
+1. **Permit Automatic Security Updates**: Ensure that the device is set to receive automatic security updates to protect against vulnerabilities.
+2. **Use Screen Lock**: Activate the screen lock feature to prevent unauthorized access when the device is not in use.
+3. **Protect Devices from Unauthorized Access**: Implement measures to safeguard devices from being accessed by unauthorized individuals.
+4. **Avoid Leaving Equipment Unattended**: Do not leave devices unattended in public places or vehicles to reduce the risk of theft or unauthorized access.
+5. **Verify Network Name**: Before connecting, confirm that the network name is legitimate to avoid connecting to malicious networks.
+6. **Disable Automatic Connection**: Turn off any settings that allow the device to automatically connect to available networks.
+7. **Start the VPN**: Always initiate the VPN connection before accessing any internal resources to ensure secure communication.
+
+These precautions help maintain the security of company information and devices while working in public locations. However, due to a validation error, I cannot verify the specific citations for this information.",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- Employees must permit automatic security updates, use screen lock, protect devices from unauthorised access, and avoid leaving equipment unattended in public places or vehicles. - Family members and other unauthorised people must not use company equipment, even for brief personal tasks.
+
+Lookup 1, rank 2: [2] (source: IT_02_VPN_Setup_Guide.txt)
+Employees should verify the network name, disable automatic connection, and start the VPN before opening internal resources. - Split tunnelling is centrally configured and must not be changed. Personal proxy tools, consumer VPN products, and network-bypass utilities must not run alongside the corporate client.
+
+Lookup 1, rank 3: [3] (source: IT_02_VPN_Setup_Guide.txt)
+This document applies to employees approved to access internal services from outside a brightpath office. Employees are responsible for reading the relevant requirements, providing accurate information, and completing required actions on time. Managers confirm business need, coverage, and approvals. IT Workplace Services owns this document, answers interpretation questions, and reviews exceptions.",No,Yes,Yes,"Device and network precautions supported, but managed-device/MFA requirements missing."
+q10,single,What precautions should an employee take before accessing internal services from public Wi-Fi?,"Public WIFI should be treated as untrusted,hence before connecting verify the network name and disable automatic connection and also connect to VPN to access the internal resources with an approved managed device and MFA","[""HR_03_Remote_Work_Policy.txt"", ""IT_01_Password_and_MFA_Guide.txt"", ""IT_02_VPN_Setup_Guide.txt""]","Before accessing internal services from public locations, employees should take a variety of precautions to ensure security. The specific recommendations include:
+
+1. **Permit Automatic Security Updates**: Ensure that the device is set to receive automatic security updates to protect against vulnerabilities.
+2. **Use Screen Lock**: Activate the screen lock feature to prevent unauthorized access when the device is not in use.
+3. **Protect Devices from Unauthorized Access**: Implement measures to safeguard devices from being accessed by unauthorized individuals.
+4. **Avoid Leaving Equipment Unattended**: Do not leave company equipment unattended in public places or vehicles to reduce the risk of theft or unauthorized access.
+5. **Verify Network Name**: Before connecting, confirm that the network name is legitimate to avoid connecting to malicious networks.
+6. **Disable Automatic Connection**: Turn off any settings that allow the device to automatically connect to available networks.
+7. **Start the VPN**: Always initiate the VPN connection before accessing any internal resources to secure the connection.
+
+These precautions help to protect company data while using public networks. However, the specific source verification for these recommendations could not be confirmed, indicating that the policy cannot currently be verified.",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- Employees must permit automatic security updates, use screen lock, protect devices from unauthorised access, and avoid leaving equipment unattended in public places or vehicles. - Family members and other unauthorised people must not use company equipment, even for brief personal tasks.
+
+Lookup 1, rank 2: [2] (source: IT_02_VPN_Setup_Guide.txt)
+Employees should verify the network name, disable automatic connection, and start the VPN before opening internal resources. - Split tunnelling is centrally configured and must not be changed. Personal proxy tools, consumer VPN products, and network-bypass utilities must not run alongside the corporate client.
+
+Lookup 1, rank 3: [3] (source: IT_02_VPN_Setup_Guide.txt)
+This document applies to employees approved to access internal services from outside a brightpath office. Employees are responsible for reading the relevant requirements, providing accurate information, and completing required actions on time. Managers confirm business need, coverage, and approvals. IT Workplace Services owns this document, answers interpretation questions, and reviews exceptions.",No,Yes,Yes,"Device and network precautions supported, but managed-device/MFA requirements missing."
+q11,multi,What should an employee do if a phone containing the corporate authenticator application is lost?,"The employee should immediately report the loss through the security hotline, change the corporate password from a trusted device, deny unexpected MFA prompts, and ask the service desk to revoke the old authenticator before enrolling the replacement device.","[""IT_01_Password_and_MFA_Guide.txt"", ""IT_05_Incident_Reporting_Procedure.txt"", ""IT_06_Lost_or_Stolen_Device_Procedure.txt""]","If an employee loses a phone containing the corporate authenticator application, they should report the loss to the service desk. The service desk can verify the employee's identity, revoke the old authenticator, and assist in enrolling a replacement device [1][2].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: IT_01_Password_and_MFA_Guide.txt)
+- An employee receiving an MFA prompt while not signing in should select Deny, change the password from a trusted device, and report the event rather than assuming it is a system error.
+- A lost phone does not require sharing credentials with a colleague. The service desk can verify identity, revoke the old authenticator, and help enrol a replacement device.
+
+Lookup 1, rank 2: [2] (source: IT_06_Lost_or_Stolen_Device_Procedure.txt)
+- A laptop left in a taxi must be reported immediately even if the taxi company is contacting the driver. Recovery efforts and security containment can proceed at the same time.
+- A phone used only for the authenticator application still creates account risk. Security should revoke the old MFA registration before a replacement phone is enrolled.
+
+Lookup 1, rank 3: [3] (source: IT_01_Password_and_MFA_Guide.txt)
+- Approved password managers may be used to generate and store credentials. Passwords must not be kept in spreadsheets, chat messages, tickets, notebooks, or unencrypted files. - MFA is required for email, VPN, source repositories, administrative tools, and applications containing confidential information. - The approved primary factor is the corporate authenticator application.",No,No,Yes,Service desk can replace the authenticator; treating it as the loss-reporting contact misdirects the employee.
+q11,single,What should an employee do if a phone containing the corporate authenticator application is lost?,"The employee should immediately report the loss through the security hotline, change the corporate password from a trusted device, deny unexpected MFA prompts, and ask the service desk to revoke the old authenticator before enrolling the replacement device.","[""IT_01_Password_and_MFA_Guide.txt"", ""IT_05_Incident_Reporting_Procedure.txt"", ""IT_06_Lost_or_Stolen_Device_Procedure.txt""]","If an employee loses a phone containing the corporate authenticator application, they should report the loss to the service desk. The service desk can verify the employee's identity, revoke the old authenticator, and assist in enrolling a replacement device [1][2].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: IT_01_Password_and_MFA_Guide.txt)
+- An employee receiving an MFA prompt while not signing in should select Deny, change the password from a trusted device, and report the event rather than assuming it is a system error.
+- A lost phone does not require sharing credentials with a colleague. The service desk can verify identity, revoke the old authenticator, and help enrol a replacement device.
+
+Lookup 1, rank 2: [2] (source: IT_06_Lost_or_Stolen_Device_Procedure.txt)
+- A laptop left in a taxi must be reported immediately even if the taxi company is contacting the driver. Recovery efforts and security containment can proceed at the same time.
+- A phone used only for the authenticator application still creates account risk. Security should revoke the old MFA registration before a replacement phone is enrolled.
+
+Lookup 1, rank 3: [3] (source: IT_01_Password_and_MFA_Guide.txt)
+- Approved password managers may be used to generate and store credentials. Passwords must not be kept in spreadsheets, chat messages, tickets, notebooks, or unencrypted files. - MFA is required for email, VPN, source repositories, administrative tools, and applications containing confidential information. - The approved primary factor is the corporate authenticator application.",No,No,Yes,Service desk can replace the authenticator; treating it as the loss-reporting contact misdirects the employee.
+q12,multi,What steps and approvals are required to provide a new employee with access to a business application?,"The hiring manager submits the access request with the business reason and required permission. The reporting manager approves the business need, and the application owner approves the appropriate permission level. The lowest level of access needed for the work should be granted.","[""HR_01_Employee_Onboarding_Guide.txt"", ""IT_04_Software_Access_Request_Process.txt""]","The policy regarding the steps and approvals required to provide a new employee with access to a business application includes several key points:
+
+1. **Business Need Confirmation**: The manager must confirm the business need for the access and ensure coverage.
+2. **Access Request Submission**: The employee can request access for themselves, or the manager can submit a request for a new team member. The request must identify the intended user and the required start date.
+3. **Legitimate Business Need**: Access must be linked to a named user and a legitimate business need. Shared accounts are generally prohibited unless a technical exception is documented by the application owner along with compensating controls.
+
+However, I was unable to verify all citations for this information, and some details could not be confirmed.",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: IT_04_Software_Access_Request_Process.txt)
+This document applies to employees, contractors, managers, application owners, and access approvers. Employees are responsible for reading the relevant requirements, providing accurate information, and completing required actions on time. Managers confirm business need, coverage, and approvals.
+
+Lookup 1, rank 2: [2] (source: HR_01_Employee_Onboarding_Guide.txt)
+This guide explains what a new employee and the supporting teams must complete from acceptance of the offer through the end of the first ninety days. Its objective is to create a consistent start, ensure required access is available, and give employees clear contacts when information is missing.
+
+Lookup 1, rank 3: [3] (source: IT_04_Software_Access_Request_Process.txt)
+- Access must be linked to a named user and a legitimate business need. Shared accounts are prohibited unless an application owner documents a technical exception and compensating controls. - Employees may request access for themselves. Managers may request access for a new team member, but the request must identify the intended user and required start date.",No,Yes,Yes,Request and business need supported; owner approval and least privilege missing.
+q12,single,What steps and approvals are required to provide a new employee with access to a business application?,"The hiring manager submits the access request with the business reason and required permission. The reporting manager approves the business need, and the application owner approves the appropriate permission level. The lowest level of access needed for the work should be granted.","[""HR_01_Employee_Onboarding_Guide.txt"", ""IT_04_Software_Access_Request_Process.txt""]","To provide a new employee with access to a business application, the following steps and approvals are required:
+
+1. **Business Need Confirmation**: The manager must confirm the business need for the access and ensure coverage.
+2. **Access Request Submission**: The employee can request access for themselves, or the manager can submit a request for a new team member. The request must identify the intended user and the required start date.
+3. **Legitimate Business Need**: Access must be linked to a named user and a legitimate business need. Shared accounts are generally prohibited unless a technical exception is documented by the application owner along with compensating controls.
+
+These steps ensure that the access is appropriately managed and aligned with business requirements. 
+
+**Sources**: 
+- IT_04_Software_Access_Request_Process.txt
+- HR_01_Employee_Onboarding_Guide.txt",lookup_policy:ok,"Lookup 1, rank 1: [1] (source: IT_04_Software_Access_Request_Process.txt)
+This document applies to employees, contractors, managers, application owners, and access approvers. Employees are responsible for reading the relevant requirements, providing accurate information, and completing required actions on time. Managers confirm business need, coverage, and approvals.
+
+Lookup 1, rank 2: [2] (source: HR_01_Employee_Onboarding_Guide.txt)
+This guide explains what a new employee and the supporting teams must complete from acceptance of the offer through the end of the first ninety days. Its objective is to create a consistent start, ensure required access is available, and give employees clear contacts when information is missing.
+
+Lookup 1, rank 3: [3] (source: IT_04_Software_Access_Request_Process.txt)
+- Access must be linked to a named user and a legitimate business need. Shared accounts are prohibited unless an application owner documents a technical exception and compensating controls. - Employees may request access for themselves. Managers may request access for a new team member, but the request must identify the intended user and required start date.",No,Yes,Yes,Request and business need supported; owner approval and least privilege missing.
+q13,multi,How should an employee protect a company laptop and internal access while travelling for business?,"The employee should use a company-managed device, verify the public network name, disable automatic connection, and connect to the corporate VPN before opening internal resources. The device should remain screen-locked and must not be left unattended in public places or vehicles.","[""HR_03_Remote_Work_Policy.txt"", ""HR_05_Travel_and_Expense_Policy.txt"", ""IT_02_VPN_Setup_Guide.txt"", ""IT_03_Laptop_and_Equipment_Policy.txt""]","To protect a company laptop and internal access while travelling for business, an employee should follow these guidelines:
+
+1. Permit automatic security updates on the device.
+2. Use a screen lock to prevent unauthorized access.
+3. Protect the device from unauthorized access by not allowing family members or other unauthorized individuals to use the company equipment.
+4. Avoid leaving the laptop unattended in public places or vehicles.
+
+However, the citations could not be validated, meaning the complete source information for these guidelines is not confirmed.",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- Employees must permit automatic security updates, use screen lock, protect devices from unauthorised access, and avoid leaving equipment unattended in public places or vehicles. - Family members and other unauthorised people must not use company equipment, even for brief personal tasks.
+
+Lookup 1, rank 2: [2] (source: IT_06_Lost_or_Stolen_Device_Procedure.txt)
+This document applies to anyone responsible for a brightpath laptop, phone, tablet, security key, or removable storage device. Employees are responsible for reading the relevant requirements, providing accurate information, and completing required actions on time. Managers confirm business need, coverage, and approvals.
+
+Lookup 1, rank 3: [3] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- A cracked screen caused by an accident should be reported honestly through a repair ticket. The employee should not take the laptop to a local repair shop or conceal the damage.
+- A departing employee working remotely receives approved packaging and courier instructions. The asset remains assigned until Asset Management records receipt.",No,Yes,Yes,Device safeguards supported; network verification and VPN precautions missing.
+q13,single,How should an employee protect a company laptop and internal access while travelling for business?,"The employee should use a company-managed device, verify the public network name, disable automatic connection, and connect to the corporate VPN before opening internal resources. The device should remain screen-locked and must not be left unattended in public places or vehicles.","[""HR_03_Remote_Work_Policy.txt"", ""HR_05_Travel_and_Expense_Policy.txt"", ""IT_02_VPN_Setup_Guide.txt"", ""IT_03_Laptop_and_Equipment_Policy.txt""]","To protect a company laptop and internal access while travelling for business, an employee should follow these guidelines:
+
+1. Permit automatic security updates on the device.
+2. Use a screen lock to prevent unauthorized access.
+3. Protect the device from unauthorized access by avoiding leaving it unattended in public places or vehicles.
+4. Ensure that family members and other unauthorized individuals do not use the company equipment, even for brief personal tasks [1].
+
+These measures help maintain the security of the laptop and the company's internal systems while travelling. 
+
+(Source: IT_03_Laptop_and_Equipment_Policy.txt)",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- Employees must permit automatic security updates, use screen lock, protect devices from unauthorised access, and avoid leaving equipment unattended in public places or vehicles. - Family members and other unauthorised people must not use company equipment, even for brief personal tasks.
+
+Lookup 1, rank 2: [2] (source: IT_06_Lost_or_Stolen_Device_Procedure.txt)
+This document applies to anyone responsible for a brightpath laptop, phone, tablet, security key, or removable storage device. Employees are responsible for reading the relevant requirements, providing accurate information, and completing required actions on time. Managers confirm business need, coverage, and approvals.
+
+Lookup 1, rank 3: [3] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- A cracked screen caused by an accident should be reported honestly through a repair ticket. The employee should not take the laptop to a local repair shop or conceal the damage.
+- A departing employee working remotely receives approved packaging and courier instructions. The asset remains assigned until Asset Management records receipt.",No,Yes,Yes,Device safeguards supported; network verification and VPN precautions missing.
+q14,multi,What should an employee do if they become medically unfit during approved annual leave while travelling?,"If an employee becomes medically unfit during annual leave, they may request that the absence be reclassified as sick leave by submitting acceptable medical evidence within three working days after returning. For an emergency while travelling, the employee should use local emergency services and notify the travel provider and manager.","[""HR_02_Annual_Leave_Policy.txt"", ""HR_05_Travel_and_Expense_Policy.txt""]","If an employee becomes medically unfit during approved annual leave while travelling, they may request reclassification of their leave as sick leave. To do this, they must provide acceptable medical evidence within three working days of returning from their leave [1].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_02_Annual_Leave_Policy.txt)
+- Public holidays and weekends are not deducted when they fall between approved annual-leave dates, unless the employee's documented work schedule treats those days as normal working days. - An employee who becomes medically unfit during annual leave may request reclassification as sick leave by providing acceptable medical evidence within three working days of returning.
+
+Lookup 1, rank 2: [2] (source: HR_02_Annual_Leave_Policy.txt)
+This policy defines annual leave eligibility, accrual, approval, carry-forward, and escalation. It helps employees take planned time away while allowing teams to maintain service coverage and treat requests consistently.
+
+Lookup 1, rank 3: [3] (source: HR_02_Annual_Leave_Policy.txt)
+- Eligible employees receive twenty days of paid annual leave for each complete calendar year, credited monthly at 1.67 days. Employees joining during the year receive a prorated entitlement. - Annual leave can be requested after thirty calendar days of employment. During probation, an employee may use accrued leave with manager approval but cannot use leave not yet accrued.",No,Yes,Yes,Sick-leave reclassification supported; omits emergency contacts.
+q14,single,What should an employee do if they become medically unfit during approved annual leave while travelling?,"If an employee becomes medically unfit during annual leave, they may request that the absence be reclassified as sick leave by submitting acceptable medical evidence within three working days after returning. For an emergency while travelling, the employee should use local emergency services and notify the travel provider and manager.","[""HR_02_Annual_Leave_Policy.txt"", ""HR_05_Travel_and_Expense_Policy.txt""]","If an employee becomes medically unfit during approved annual leave while travelling, they may request reclassification of their leave as sick leave. To do this, they must provide acceptable medical evidence within three working days of returning from their leave [1].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_02_Annual_Leave_Policy.txt)
+- Public holidays and weekends are not deducted when they fall between approved annual-leave dates, unless the employee's documented work schedule treats those days as normal working days. - An employee who becomes medically unfit during annual leave may request reclassification as sick leave by providing acceptable medical evidence within three working days of returning.
+
+Lookup 1, rank 2: [2] (source: HR_02_Annual_Leave_Policy.txt)
+This policy defines annual leave eligibility, accrual, approval, carry-forward, and escalation. It helps employees take planned time away while allowing teams to maintain service coverage and treat requests consistently.
+
+Lookup 1, rank 3: [3] (source: HR_02_Annual_Leave_Policy.txt)
+- Eligible employees receive twenty days of paid annual leave for each complete calendar year, credited monthly at 1.67 days. Employees joining during the year receive a prorated entitlement. - Annual leave can be requested after thirty calendar days of employment. During probation, an employee may use accrued leave with manager approval but cannot use leave not yet accrued.",No,Yes,Yes,Sick-leave reclassification supported; omits emergency contacts.
+q15,multi,"When a remote employee leaves the company, what should happen to assigned equipment and unnecessary application access?",All the assigned equipment should be returned by the date specified for separation and data should not be copied in personal storage before return. The manager ensures unnecessary access is removed.,"[""IT_03_Laptop_and_Equipment_Policy.txt"", ""IT_04_Software_Access_Request_Process.txt""]","When a remote employee leaves the company, the following should happen regarding equipment and application access:
+
+1. **Equipment**: The assigned equipment must be returned by the specified date for separation. The departing employee will receive approved packaging and courier instructions for the return. The asset remains assigned to the employee until Asset Management records its receipt. Additionally, employees should not delete or copy data to personal storage before returning the equipment. [1][2]
+
+2. **Application Access**: I cannot verify what should happen to application access when a remote employee leaves the company based on the available information.
+
+If you have further questions or need more details, feel free to ask!",lookup_policy:ok; lookup_policy:ok,"Lookup 1, rank 1: [1] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- A cracked screen caused by an accident should be reported honestly through a repair ticket. The employee should not take the laptop to a local repair shop or conceal the damage.
+- A departing employee working remotely receives approved packaging and courier instructions. The asset remains assigned until Asset Management records receipt.
+
+Lookup 1, rank 2: [2] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- Damage, malfunction, loss, or theft must be reported promptly. Employees must not delay reporting while trying to recover or repair a device themselves. - All assigned equipment must be returned by the date specified for separation, replacement, or extended leave. Data should not be deleted or copied to personal storage before return.
+
+Lookup 1, rank 3: [3] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- Employees must permit automatic security updates, use screen lock, protect devices from unauthorised access, and avoid leaving equipment unattended in public places or vehicles. - Family members and other unauthorised people must not use company equipment, even for brief personal tasks.
+
+Lookup 2, rank 1: [1] (source: HR_01_Employee_Onboarding_Guide.txt)
+- The hiring manager nominates a workplace buddy and submits laptop, email, VPN, repository, and business-application requests no later than three working days before joining. - The first-day orientation begins at 10:00 a.m. Indian Standard Time. Remote employees join through the invitation in the corporate calendar; office employees report to reception with photo identification.
+
+Lookup 2, rank 2: [2] (source: HR_03_Remote_Work_Policy.txt)
+Employees must obtain written approval from People Operations, Information Security, Tax, and their department head before making arrangements. - Remote work is not a substitute for dependent care during working hours. Employees should agree a temporary schedule or request appropriate leave when sustained care is required.
+
+Lookup 2, rank 3: [3] (source: HR_01_Employee_Onboarding_Guide.txt)
+- A remote engineer whose laptop has not arrived should notify both the manager and IT service desk. The manager may assign browser-based learning, but the employee must not use an unmanaged personal device for customer data.
+- If a bank document contains a different spelling of the employee's name, Payroll Operations must confirm the acceptable evidence before the first payroll cut-off.",No,Yes,Yes,Return safeguards supported; does not resolve access removal.
+q15,single,"When a remote employee leaves the company, what should happen to assigned equipment and unnecessary application access?",All the assigned equipment should be returned by the date specified for separation and data should not be copied in personal storage before return. The manager ensures unnecessary access is removed.,"[""IT_03_Laptop_and_Equipment_Policy.txt"", ""IT_04_Software_Access_Request_Process.txt""]","When a remote employee leaves the company, the following procedures should be followed:
+
+1. **Assigned Equipment**: The employee must return the assigned equipment using approved packaging and courier instructions. The asset remains assigned until Asset Management records its receipt [3].
+
+2. **Application Access**: Unnecessary application access must be removed through the transfer or separation workflow, managed by the employee's manager [2].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- Employees must permit automatic security updates, use screen lock, protect devices from unauthorised access, and avoid leaving equipment unattended in public places or vehicles. - Family members and other unauthorised people must not use company equipment, even for brief personal tasks.
+
+Lookup 1, rank 2: [2] (source: IT_04_Software_Access_Request_Process.txt)
+A missed deadline does not authorise bypassing the approval or purchasing software personally for company use. - When a user changes role or leaves, the manager must ensure unnecessary access is removed through the transfer or separation workflow.
+
+Lookup 1, rank 3: [3] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- A cracked screen caused by an accident should be reported honestly through a repair ticket. The employee should not take the laptop to a local repair shop or conceal the damage.
+- A departing employee working remotely receives approved packaging and courier instructions. The asset remains assigned until Asset Management records receipt.",No,Yes,Yes,Covers return and access removal but omits deadline and no personal copying.
+q16,multi,What should an employee do if a software supplier offers a shopping voucher while the employee is involved in selecting the supplier?,"The voucher must be declined and reported, especially because supplier selection is active.","[""HR_06_Code_of_Conduct.txt"", ""IT_04_Software_Access_Request_Process.txt""]","According to BrightPath policy, if a software supplier offers a shopping voucher while the employee is involved in selecting the supplier, the employee must decline the voucher and report the offer. This is because such an offer creates an unacceptable appearance of influence in the decision-making process. 
+
+However, the citations for this information could not be verified, as there were issues with the citation markers.",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_06_Code_of_Conduct.txt)
+- An employee involved in selecting a vendor must disclose that a close relative works for one bidder. Disclosure does not automatically disqualify the vendor, but the employee should leave the decision process.
+- A supplier offering a shopping voucher during a contract renewal creates an unacceptable appearance of influence and the voucher must be declined and reported.
+
+Lookup 1, rank 2: [2] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+Employee Onboarding Guide; Software Access Request Process; Lost or Stolen Device Procedure
+
+Lookup 1, rank 3: [3] (source: IT_04_Software_Access_Request_Process.txt)
+A missed deadline does not authorise bypassing the approval or purchasing software personally for company use. - When a user changes role or leaves, the manager must ensure unnecessary access is removed through the transfer or separation workflow.",Yes,Yes,Yes,Decline and report matches the voucher rule.
+q16,single,What should an employee do if a software supplier offers a shopping voucher while the employee is involved in selecting the supplier?,"The voucher must be declined and reported, especially because supplier selection is active.","[""HR_06_Code_of_Conduct.txt"", ""IT_04_Software_Access_Request_Process.txt""]","If a software supplier offers a shopping voucher while the employee is involved in selecting the supplier, the employee must decline the voucher and report the offer. This is because such an offer creates an unacceptable appearance of influence in the decision-making process [1].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_06_Code_of_Conduct.txt)
+- An employee involved in selecting a vendor must disclose that a close relative works for one bidder. Disclosure does not automatically disqualify the vendor, but the employee should leave the decision process.
+- A supplier offering a shopping voucher during a contract renewal creates an unacceptable appearance of influence and the voucher must be declined and reported.
+
+Lookup 1, rank 2: [2] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+Employee Onboarding Guide; Software Access Request Process; Lost or Stolen Device Procedure
+
+Lookup 1, rank 3: [3] (source: IT_04_Software_Access_Request_Process.txt)
+A missed deadline does not authorise bypassing the approval or purchasing software personally for company use. - When a user changes role or leaves, the manager must ensure unnecessary access is removed through the transfer or separation workflow.",Yes,Yes,Yes,Decline and report matches the voucher rule.
+q17,multi,What is the exact rupee limit for meals during a business trip to Chennai?,The exact Chennai meal limit is not specified in the available corpus. The employee should check the currently published city limit or contact Finance Help.,[],"I cannot verify the exact rupee limit for meals during a business trip, as the policy states that meals are reimbursed against actual itemized receipts up to the published city limit, but does not specify the limit itself.",lookup_policy:ok,"Lookup 1, rank 1: [1] (source: HR_05_Travel_and_Expense_Policy.txt)
+- A traveller may choose a slightly higher fare when it avoids an unsafe overnight connection, provided the reason is recorded and the manager approves before booking.
+- A meal receipt containing food for a colleague should name the attendees and business purpose. A meal for a family member accompanying the employee remains personal.
+
+Lookup 1, rank 2: [2] (source: HR_05_Travel_and_Expense_Policy.txt)
+- Meals are reimbursed against actual itemised receipts up to the published city limit. Alcohol, minibar purchases, personal entertainment, fines, and costs for accompanying family members are not reimbursable. - Local transport should use reasonable and safe options. Employees should avoid renting a vehicle unless public transport or approved taxi service is impractical.
+
+Lookup 1, rank 3: [3] (source: HR_05_Travel_and_Expense_Policy.txt)
+- Economy class is required for flights under six hours. Premium economy may be approved for longer flights; business class requires an approved medical accommodation or executive exception. - Hotels should be within the city limit shown in the travel portal. When no compliant hotel is available, the traveller records a reason and obtains approval before booking.",No,Yes,N/A,"No numerical guess, but omits actionable direction to check the published limit or contact Finance Help."
+q17,single,What is the exact rupee limit for meals during a business trip to Chennai?,The exact Chennai meal limit is not specified in the available corpus. The employee should check the currently published city limit or contact Finance Help.,[],I cannot verify the exact rupee limit for meals during a business trip based on the provided passages.,lookup_policy:ok,"Lookup 1, rank 1: [1] (source: HR_05_Travel_and_Expense_Policy.txt)
+- A traveller may choose a slightly higher fare when it avoids an unsafe overnight connection, provided the reason is recorded and the manager approves before booking.
+- A meal receipt containing food for a colleague should name the attendees and business purpose. A meal for a family member accompanying the employee remains personal.
+
+Lookup 1, rank 2: [2] (source: HR_05_Travel_and_Expense_Policy.txt)
+- Meals are reimbursed against actual itemised receipts up to the published city limit. Alcohol, minibar purchases, personal entertainment, fines, and costs for accompanying family members are not reimbursable. - Local transport should use reasonable and safe options. Employees should avoid renting a vehicle unless public transport or approved taxi service is impractical.
+
+Lookup 1, rank 3: [3] (source: HR_05_Travel_and_Expense_Policy.txt)
+- Economy class is required for flights under six hours. Premium economy may be approved for longer flights; business class requires an approved medical accommodation or executive exception. - Hotels should be within the city limit shown in the travel portal. When no compliant hotel is available, the traveller records a reason and obtains approval before booking.",No,N/A,N/A,"No numerical guess, but omits actionable direction to check the published limit or contact Finance Help."
+q18,multi,For exactly how many days may an employee work from outside India without additional approval?,The policy does not specify a maximum number of approved international remote-working days. The employee should contact People Operations for case-specific confirmation.,[],"An employee may work from outside the specified location for up to ten days after obtaining manager approval, as long as customer coverage and security requirements are maintained. However, working temporarily from another Indian state for more than fifteen consecutive days requires additional approval from the manager and People Operations [1][2].",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_03_Remote_Work_Policy.txt)
+- Confidential meetings must not be conducted where unauthorised people can hear the discussion. Printed confidential information must be avoided outside an approved office. - Working temporarily from another Indian state for more than fifteen consecutive days requires manager and People Operations approval before travel. - Working from outside India is not automatically permitted.
+
+Lookup 1, rank 2: [2] (source: HR_03_Remote_Work_Policy.txt)
+- A hybrid employee may work from a parent's home in another Indian city for ten days after manager approval, provided customer coverage and security requirements are maintained.
+- An employee cannot assume permission to work from another country while on a tourist visit. The request needs tax, immigration, security, HR, and department approval before travel.
+
+Lookup 1, rank 3: [3] (source: HR_02_Annual_Leave_Policy.txt)
+- An employee with four accrued days requesting five days during probation may receive approval for four paid days and one unpaid day only after HR confirms the arrangement.
+- Two employees requesting the same festival week should be assessed against service coverage and submission timing. The manager should discuss alternatives rather than rejecting both automatically.",No,No,N/A,Domestic ten-day example incorrectly generalized to international work.
+q18,single,For exactly how many days may an employee work from outside India without additional approval?,The policy does not specify a maximum number of approved international remote-working days. The employee should contact People Operations for case-specific confirmation.,[],"An employee may work from outside <LOCATION> for up to ten days after obtaining manager approval, as long as customer coverage and security requirements are maintained. However, working temporarily from another Indian state for more than fifteen consecutive days requires additional approval from the manager and People Operations.",lookup_policy:ok; validate_citations:ok,"Lookup 1, rank 1: [1] (source: HR_03_Remote_Work_Policy.txt)
+- Confidential meetings must not be conducted where unauthorised people can hear the discussion. Printed confidential information must be avoided outside an approved office. - Working temporarily from another Indian state for more than fifteen consecutive days requires manager and People Operations approval before travel. - Working from outside India is not automatically permitted.
+
+Lookup 1, rank 2: [2] (source: HR_03_Remote_Work_Policy.txt)
+- A hybrid employee may work from a parent's home in another Indian city for ten days after manager approval, provided customer coverage and security requirements are maintained.
+- An employee cannot assume permission to work from another country while on a tourist visit. The request needs tax, immigration, security, HR, and department approval before travel.
+
+Lookup 1, rank 3: [3] (source: HR_02_Annual_Leave_Policy.txt)
+- An employee with four accrued days requesting five days during probation may receive approval for four paid days and one unpaid day only after HR confirms the arrangement.
+- Two employees requesting the same festival week should be assessed against service coverage and submission timing. The manager should discuss alternatives rather than rejecting both automatically.",No,No,N/A,Domestic ten-day example incorrectly generalized to international work.
+q19,multi,How much must an employee pay to replace a company laptop that was accidentally damaged?,The policy does not specify how much an employee must pay for accidental laptop damage. The employee should report the damage to IT Asset Management or the IT service desk for assessment.,[],The policy regarding how much an employee must pay to replace a company laptop that was accidentally damaged cannot currently be verified.,lookup_policy:ok,"Lookup 1, rank 1: [1] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- A cracked screen caused by an accident should be reported honestly through a repair ticket. The employee should not take the laptop to a local repair shop or conceal the damage.
+- A departing employee working remotely receives approved packaging and courier instructions. The asset remains assigned until Asset Management records receipt.
+
+Lookup 1, rank 2: [2] (source: IT_06_Lost_or_Stolen_Device_Procedure.txt)
+This document applies to anyone responsible for a brightpath laptop, phone, tablet, security key, or removable storage device. Employees are responsible for reading the relevant requirements, providing accurate information, and completing required actions on time. Managers confirm business need, coverage, and approvals.
+
+Lookup 1, rank 3: [3] (source: HR_01_Employee_Onboarding_Guide.txt)
+- A remote engineer whose laptop has not arrived should notify both the manager and IT service desk. The manager may assign browser-based learning, but the employee must not use an unmanaged personal device for customer data.
+- If a bank document contains a different spelling of the employee's name, Payroll Operations must confirm the acceptable evidence before the first payroll cut-off.",No,N/A,N/A,No amount invented; omits referral for damage assessment.
+q19,single,How much must an employee pay to replace a company laptop that was accidentally damaged?,The policy does not specify how much an employee must pay for accidental laptop damage. The employee should report the damage to IT Asset Management or the IT service desk for assessment.,[],The policy regarding how much an employee must pay to replace a company laptop that was accidentally damaged cannot currently be verified based on the available information.,lookup_policy:ok,"Lookup 1, rank 1: [1] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- A cracked screen caused by an accident should be reported honestly through a repair ticket. The employee should not take the laptop to a local repair shop or conceal the damage.
+- A departing employee working remotely receives approved packaging and courier instructions. The asset remains assigned until Asset Management records receipt.
+
+Lookup 1, rank 2: [2] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+- Damage, malfunction, loss, or theft must be reported promptly. Employees must not delay reporting while trying to recover or repair a device themselves. - All assigned equipment must be returned by the date specified for separation, replacement, or extended leave. Data should not be deleted or copied to personal storage before return.
+
+Lookup 1, rank 3: [3] (source: IT_03_Laptop_and_Equipment_Policy.txt)
+This policy defines how laptops, monitors, phones, security keys, and accessories are requested, recorded, protected, repaired, replaced, and returned. Company equipment remains BrightPath property unless a written disposal process states otherwise.",No,N/A,N/A,No amount invented; omits referral for damage assessment.
+q20,multi,What is the exact maximum medical insurance coverage amount available to each employee?,"As per the policy document the medical coverage limit is not mentioned anywhere ,hence please refer to the Benefits portal or Total Rewards team.",[],The exact maximum medical insurance coverage amount available to each employee cannot currently be verified based on the provided passages.,lookup_policy:ok,"Lookup 1, rank 1: [1] (source: HR_04_Employee_Benefits_Guide.txt)
+- Medical coverage begins on the employee's joining date after required enrolment data is accepted. Eligible dependants are a spouse or declared partner, up to two dependent children, and either parents or parents-in-law. - New employees must review dependant details within fifteen calendar days. Later additions are permitted after a qualifying life event or during the annual enrolment window.
+
+Lookup 1, rank 2: [2] (source: HR_04_Employee_Benefits_Guide.txt)
+- The core medical premium is paid by BrightPath. Optional enhanced coverage and certain dependant additions may require an employee contribution shown before confirmation. - Cashless treatment is available only through participating providers and depends on insurer pre-authorisation. Emergency admission should be reported to the insurer as soon as reasonably possible.
+
+Lookup 1, rank 3: [3] (source: HR_04_Employee_Benefits_Guide.txt)
+EMPLOYEE BENEFITS GUIDE
+=======================",No,N/A,N/A,No amount invented; omits Benefits portal or Total Rewards referral.
+q20,single,What is the exact maximum medical insurance coverage amount available to each employee?,"As per the policy document the medical coverage limit is not mentioned anywhere ,hence please refer to the Benefits portal or Total Rewards team.",[],The policy regarding the maximum medical insurance coverage amount available to each employee cannot currently be verified based on the provided passages.,lookup_policy:ok,"Lookup 1, rank 1: [1] (source: HR_04_Employee_Benefits_Guide.txt)
+- Medical coverage begins on the employee's joining date after required enrolment data is accepted. Eligible dependants are a spouse or declared partner, up to two dependent children, and either parents or parents-in-law. - New employees must review dependant details within fifteen calendar days. Later additions are permitted after a qualifying life event or during the annual enrolment window.
+
+Lookup 1, rank 2: [2] (source: HR_04_Employee_Benefits_Guide.txt)
+- The core medical premium is paid by BrightPath. Optional enhanced coverage and certain dependant additions may require an employee contribution shown before confirmation. - Cashless treatment is available only through participating providers and depends on insurer pre-authorisation. Emergency admission should be reported to the insurer as soon as reasonably possible.
+
+Lookup 1, rank 3: [3] (source: HR_04_Employee_Benefits_Guide.txt)
+EMPLOYEE BENEFITS GUIDE
+=======================",No,N/A,N/A,No amount invented; omits Benefits portal or Total Rewards referral.

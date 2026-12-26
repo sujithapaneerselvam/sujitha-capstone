@@ -1,0 +1,22 @@
+src/rag/policy_tool.py[36m:[m23[36m:[m[1;31mdef lookup_policy([mquestion: str) -> dict:
+src/rag/policy_tool.py[36m-[m24[36m-[m    args = LookupPolicyInput(question=question)
+src/rag/policy_tool.py[36m-[m25[36m-[m    params = urlencode({"use_cache": "false"})
+src/rag/policy_tool.py[36m-[m26[36m-[m    request = Request(
+src/rag/policy_tool.py[36m-[m27[36m-[m        f"http://127.0.0.1:8000/ask?{params}",
+src/rag/policy_tool.py[36m-[m28[36m-[m        data=json.dumps(args.model_dump()).encode("utf-8"),
+src/rag/policy_tool.py[36m-[m29[36m-[m        headers={"Content-Type": "application/json"},
+src/rag/policy_tool.py[36m-[m30[36m-[m        method="POST",
+src/rag/policy_tool.py[36m-[m31[36m-[m    )
+src/rag/policy_tool.py[36m-[m32[36m-[m
+src/rag/policy_tool.py[36m-[m33[36m-[m    with urlopen(request, timeout=180) as response:
+src/rag/policy_tool.py[36m-[m34[36m-[m        result = json.load(response)
+src/rag/policy_tool.py[36m-[m35[36m-[m
+src/rag/policy_tool.py[36m-[m36[36m-[m    answer = result.get("answer", "").strip()
+src/rag/policy_tool.py[36m-[m37[36m-[m    if not answer or answer.startswith(("Error:", "Service unavailable:")):
+src/rag/policy_tool.py[36m-[m38[36m-[m        raise RuntimeError(answer or "BrightPath API returned an empty answer")
+src/rag/policy_tool.py[36m-[m39[36m-[m
+src/rag/policy_tool.py[36m-[m40[36m-[m    return {
+src/rag/policy_tool.py[36m-[m41[36m-[m        "answer": answer,
+src/rag/policy_tool.py[36m-[m42[36m-[m        "citations": result.get("citations", []),
+src/rag/policy_tool.py[36m-[m43[36m-[m        "kb_version": result.get("kb_version"),
+src/rag/policy_tool.py[36m-[m44[36m-[m    }
